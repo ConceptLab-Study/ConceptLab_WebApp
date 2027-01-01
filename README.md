@@ -4,7 +4,7 @@
 
 No login. No backend. No database. Everything runs in your browser.
 
-![Home page](docs/screenshots/home.png)
+![Home page](ConceptLab/docs/screenshots/home.png)
 
 ## What you can do
 

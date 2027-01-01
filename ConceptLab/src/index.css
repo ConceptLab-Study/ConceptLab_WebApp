@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "./modules/calculator/theme.css";
+
+/* Brand: indigo into teal. Dark mode uses the lighter pair so both stay readable on the dark ground. */
+:root {
+  --brand-a: #4338ca;
+  --brand-b: #0f766e;
+  --card: #ffffff;
+  --card-line: #dbe3ee;
+}
+:root[data-theme="dark"] {
+  --brand-a: #a5b4fc;
+  --brand-b: #5eead4;
+  --card: #111a2c;
+  --card-line: #26334b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand-a: #a5b4fc;
+    --brand-b: #5eead4;
+    --card: #111a2c;
+    --card-line: #26334b;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-slate-50);
+  background-image: radial-gradient(60rem 26rem at 50% -8rem, color-mix(in srgb, var(--brand-a) 12%, transparent), transparent);
+  background-repeat: no-repeat;
+  color: var(--color-slate-900);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: color-mix(in srgb, var(--brand-b) 35%, transparent); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+.brand-text {
+  background: linear-gradient(90deg, var(--brand-a), var(--brand-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.brand-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.75rem; height: 1.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;
+  color: #fff; background: linear-gradient(135deg, #4f46e5, #0f766e);
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+.card-link { transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease; }
+.card-link:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgb(15 23 42 / 0.10); border-color: var(--brand-b); }
+
+/* Printing or saving as PDF: only the page itself, without the header, footer or floating bars. */
+.print-only { display: none; }
+@media print {
+  header, footer, .fixed, [data-no-print] { display: none !important; }
+  .print-only { display: block; }
+  body { background: #fff; }
+  main { max-width: none !important; }
+}
+
+/* A surface that is white in light mode and a dark card in dark mode (a bare bg-white would sit under light text). */
+.bg-card { background-color: var(--card); }

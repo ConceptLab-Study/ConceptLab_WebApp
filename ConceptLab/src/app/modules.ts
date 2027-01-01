@@ -1,0 +1,68 @@
+/** Every algorithm page, in one place: the menu, the home page and the tests read this list. */
+export interface PageEntry {
+  path: string;
+  title: string;
+  group: 'Basics' | 'Data structures' | 'Searching and sorting' | 'Dynamic programming' | 'Graphs' | 'Operating systems' | 'Statistics' | 'Mathematics' | 'Discrete maths' | 'Digital logic' | 'Theory of Automata' | 'AI and machine learning' | 'Geometry' | 'Your own code' | 'Practice';
+  blurb: string;
+}
+
+export const GROUPS: readonly PageEntry['group'][] = ['Basics', 'Data structures', 'Searching and sorting', 'Dynamic programming', 'Graphs', 'Operating systems', 'Statistics', 'Mathematics', 'Discrete maths', 'Digital logic', 'Theory of Automata', 'AI and machine learning', 'Geometry', 'Practice', 'Your own code'];
+
+export const ALGORITHM_PAGES: readonly PageEntry[] = [
+  { path: '/algorithms/bracket-matching', title: 'Bracket matching', group: 'Basics', blurb: 'Check brackets with a stack' },
+  { path: '/algorithms/stacks-queues', title: 'Stacks and queues', group: 'Basics', blurb: 'Push, pop, enqueue, infix to postfix, evaluation' },
+  { path: '/algorithms/more-basics', title: 'More basics', group: 'Basics', blurb: 'Deque, circular queue, heap, monotonic stack, fast Fibonacci' },
+  { path: '/algorithms/fibonacci', title: 'Fibonacci', group: 'Basics', blurb: 'Recursion, memoization and a table' },
+  { path: '/algorithms/divide-conquer', title: 'Divide and conquer', group: 'Basics', blurb: 'Fast power, maximum subarray, inversions, closest pair, Karatsuba' },
+  { path: '/algorithms/linked-lists', title: 'Linked lists', group: 'Data structures', blurb: 'Insert, delete, reverse, middle, cycle detection, merge' },
+  { path: '/algorithms/number-theory', title: 'Number theory', group: 'Discrete maths', blurb: 'GCD, modular inverse, sieve, fast power, factors, remainders' },
+  { path: '/algorithms/logic-sets', title: 'Logic, sets and relations', group: 'Discrete maths', blurb: 'Truth tables, equivalence, sets, power set, relations' },
+  { path: '/algorithms/counting', title: 'Counting and graph degrees', group: 'Discrete maths', blurb: "Pascal's triangle, permutations, combinations, inclusion-exclusion" },
+  { path: '/algorithms/number-systems', title: 'Number systems and codes', group: 'Digital logic', blurb: "Base conversion, two's complement, overflow, Gray code, Hamming code" },
+  { path: '/algorithms/boolean-minimisation', title: 'Boolean minimisation', group: 'Digital logic', blurb: 'Minterms, Quine-McCluskey, Karnaugh map' },
+  { path: '/algorithms/sequential-logic', title: 'Flip-flops, counters and state machines', group: 'Digital logic', blurb: 'D, T, JK, SR, counters, sequence detector' },
+  { path: '/algorithms/geometry-more', title: 'More geometry', group: 'Geometry', blurb: 'Closest and farthest pair, circles, centroid, line sweep' },
+  { path: '/algorithms/geometry', title: 'Geometry basics', group: 'Geometry', blurb: 'Segment crossing, polygon area, convex hull, point in polygon, Pick\'s theorem' },
+  { path: '/algorithms/neural-networks', title: 'Neural network basics', group: 'AI and machine learning', blurb: 'Neuron, activations, forward pass, backpropagation, softmax' },
+  { path: '/algorithms/ml-basics', title: 'AI and machine learning basics', group: 'AI and machine learning', blurb: 'Gradient descent, k-means, nearest neighbours, perceptron, decision tree, naive Bayes' },
+  { path: '/algorithms/finite-automata', title: 'Finite automata', group: 'Theory of Automata', blurb: 'DFA, NFA, subset construction, minimisation' },
+  { path: '/algorithms/grammars-turing', title: 'Regex, grammars, stacks and Turing machines', group: 'Theory of Automata', blurb: 'Thompson NFA, CYK, pushdown automaton, Turing machine' },
+  { path: '/algorithms/graph-methods', title: 'More graph algorithms', group: 'Graphs', blurb: 'Floyd-Warshall, union-find, bridges, SCC, max flow, A*, heap Dijkstra and Prim' },
+  { path: '/algorithms/tree-methods', title: 'More trees', group: 'Data structures', blurb: 'BST to AVL, AVL delete, segment tree, Fenwick tree' },
+  { path: '/algorithms/tree-problems', title: 'Red-black trees, B-trees and tree problems', group: 'Data structures', blurb: 'Red-black insert, B-tree, search-tree check, LCA, diameter, Morris' },
+  { path: '/algorithms/hashing', title: 'Hashing', group: 'Data structures', blurb: 'Chaining, linear and quadratic probing' },
+  { path: '/algorithms/list-methods', title: 'More linked lists', group: 'Data structures', blurb: 'Remove n-th from end, palindrome, doubly, circular, LRU cache' },
+  { path: '/algorithms/trees', title: 'Trees', group: 'Data structures', blurb: 'Traversals, BST search, insert, delete, AVL rotations' },
+  { path: '/algorithms/binary-search', title: 'Binary search', group: 'Searching and sorting', blurb: 'Halve a sorted list each step' },
+  { path: '/algorithms/searching', title: 'Searching', group: 'Searching and sorting', blurb: 'Linear search, two pointers, sliding window' },
+  { path: '/algorithms/search-methods', title: 'More ways to search', group: 'Searching and sorting', blurb: 'Jump, interpolation, exponential, first and last copy, rotated list, search on the answer' },
+  { path: '/algorithms/string-methods', title: 'More string tools', group: 'Searching and sorting', blurb: 'Z algorithm, Boyer-Moore-Horspool, Manacher, trie, Aho-Corasick' },
+  { path: '/algorithms/sorting', title: 'Sorting', group: 'Searching and sorting', blurb: 'Bubble, selection, insertion, merge, quick, heap, shell, counting, radix, bucket' },
+  { path: '/algorithms/string-matching', title: 'String matching', group: 'Searching and sorting', blurb: 'KMP and Rabin-Karp' },
+  { path: '/algorithms/dp-more', title: 'More dynamic programming', group: 'Dynamic programming', blurb: 'Coin ways, one-row knapsack, palindromes, partition, fast LIS, word break, Kadane' },
+  { path: '/algorithms/dp', title: 'Dynamic programming', group: 'Dynamic programming', blurb: 'Knapsack, LCS, edit distance, coin change' },
+  { path: '/algorithms/graphs', title: 'Graphs', group: 'Graphs', blurb: 'BFS, DFS, Dijkstra, Bellman-Ford, Prim, Kruskal, topological sort' },
+  { path: '/algorithms/cpu-scheduling', title: 'CPU scheduling', group: 'Operating systems', blurb: 'FCFS, SJF, SRTF, Priority, Round Robin' },
+  { path: '/algorithms/page-replacement', title: 'Page replacement', group: 'Operating systems', blurb: 'FIFO, LRU, Optimal' },
+  { path: '/algorithms/disk-scheduling', title: 'Disk scheduling', group: 'Operating systems', blurb: 'FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK' },
+  { path: '/algorithms/bankers', title: "Banker's algorithm", group: 'Operating systems', blurb: 'Safe state check and resource requests' },
+  { path: '/algorithms/address-translation', title: 'Paging and segmentation', group: 'Operating systems', blurb: 'Page tables, TLB, base and limit' },
+  { path: '/algorithms/synchronization', title: 'Synchronization', group: 'Operating systems', blurb: 'Semaphores, producer-consumer, dining philosophers' },
+  { path: '/algorithms/descriptive-statistics', title: 'Descriptive statistics', group: 'Statistics', blurb: 'Mean, median, variance, quartiles, z-scores, correlation' },
+  { path: '/algorithms/probability', title: 'Probability', group: 'Statistics', blurb: 'Counting, Bayes\' rule, joint tables, expected value' },
+  { path: '/algorithms/distributions', title: 'Distributions', group: 'Statistics', blurb: 'Binomial, Poisson, normal, t, chi-square, F and the CLT' },
+  { path: '/algorithms/estimation', title: 'Estimation', group: 'Statistics', blurb: 'Confidence intervals and sample size' },
+  { path: '/algorithms/hypothesis-testing', title: 'Hypothesis testing', group: 'Statistics', blurb: 'z, t, proportion and chi-square tests, power' },
+  { path: '/algorithms/regression-anova', title: 'Regression and ANOVA', group: 'Statistics', blurb: 'Fit a line, two predictors, compare group means' },
+  { path: '/algorithms/advanced-statistics', title: 'Advanced statistics', group: 'Statistics', blurb: 'Rank tests, maximum likelihood, Bayesian updating, Markov chains' },
+  { path: '/algorithms/bayes-network', title: 'Bayesian network', group: 'Statistics', blurb: 'Query by enumeration and d-separation' },
+  { path: '/algorithms/calculus', title: 'Calculus', group: 'Mathematics', blurb: 'Limits, derivatives, extrema, integrals, Newton, Taylor' },
+  { path: '/algorithms/multivariable', title: 'Multivariable calculus', group: 'Mathematics', blurb: 'Gradient, critical points, descent, double integrals, Lagrange' },
+  { path: '/algorithms/linear-algebra', title: 'Linear algebra', group: 'Mathematics', blurb: 'Elimination, determinant, inverse, LU, eigenvalues, vectors' },
+  { path: '/algorithms/function-graphs', title: 'Function graphs', group: 'Mathematics', blurb: 'Plot up to four formulas, find roots, peaks and where curves meet' },
+  { path: '/algorithms/reorder', title: 'Put the algorithm in order', group: 'Practice', blurb: 'Shuffled lines of a short program: put them back in order' },
+  { path: '/algorithms/practice', title: 'Practice: be the computer', group: 'Practice', blurb: 'Predict the next line or the next value, then see what the program did' },
+  { path: '/algorithms/custom', title: 'Your own algorithm', group: 'Your own code', blurb: 'Paste C++ or JavaScript style code and step through it line by line' },
+  { path: '/algorithms/os-more', title: 'More operating systems', group: 'Operating systems', blurb: 'Clock, LFU, NRU, Next Fit, buddy system, multilevel queues, switch cost' },
+  { path: '/algorithms/memory-allocation', title: 'Memory allocation', group: 'Operating systems', blurb: 'First, Best and Worst Fit' },
+];

@@ -1,0 +1,11 @@
+node_modules
+dist
+.vscode/*
+!.vscode/extensions.json
+*.log
+.env
+.env.*
+playwright-report
+test-results
+.DS_Store
+.vitest

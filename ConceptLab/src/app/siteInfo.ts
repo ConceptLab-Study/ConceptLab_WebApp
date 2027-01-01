@@ -11,6 +11,12 @@ export const SITE = {
     /** Optional. Leave a link empty to hide it. */
     links: { github: '', linkedin: '', email: 'sharjeelinkchi@gmail.com' },
   },
+  creator2: {
+    name: 'Sana Munir Alam',
+    role: 'Third-year BSCS student at FAST-NU Karachi',
+    /** Optional. Leave a link empty to hide it. */
+    links: { github: '', linkedin: '', email: 'sanamuniralam25@gmail.com' },
+  },
 };
 
 /** One line and one accent colour for each subject on the home page. The colour pairs are light and dark. */

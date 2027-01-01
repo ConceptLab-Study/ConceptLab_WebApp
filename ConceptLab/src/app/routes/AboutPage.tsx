@@ -9,8 +9,7 @@ const PLANNED = ['Discrete mathematics', 'Digital logic design', 'AI and machine
 const h2 = 'text-xl font-semibold';
 
 export function AboutPage() {
-  const { creator } = SITE;
-  const links = Object.entries(creator.links).filter(([, v]) => v);
+  const creators = [SITE.creator, SITE.creator2];
   return (
     <main className="mx-auto max-w-3xl space-y-10 px-4 py-10">
       <header className="flex items-center gap-4">
@@ -72,16 +71,52 @@ export function AboutPage() {
         <ul className="list-disc space-y-1 pl-5 text-slate-700">{PLANNED.map((p) => <li key={p}>{p}</li>)}</ul>
       </section>
 
-      <section aria-label="About the creator" className="card space-y-2 p-5">
-        <h2 className={h2}>About the creator</h2>
-        <p className="text-slate-700"><span className="font-semibold text-slate-900">{creator.name}</span>, {creator.role}. ConceptLab started as a way to see every step of the problems taught in class, and it grows one subject at a time.</p>
-        {links.length > 0 && (
-          <p className="flex flex-wrap gap-4 text-sm">
-            {links.map(([k, v]) => k === 'email'
-              ? <span key={k} className="flex flex-wrap items-center gap-x-2"><a className="font-medium text-teal-800 underline underline-offset-2" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(v)}`} target="_blank" rel="noopener noreferrer">Email</a><span className="text-slate-700">{v}</span></span>
-              : <a key={k} className="font-medium text-teal-800 underline underline-offset-2" href={v}>{k === 'github' ? 'GitHub' : 'LinkedIn'}</a>)}
-          </p>
-        )}
+      <section aria-label="About the creators" className="space-y-4">
+        <h2 className={h2}>Meet the creators</h2>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {creators.map((creator) => {
+            const links = Object.entries(creator.links).filter(([, v]) => v);
+
+            return (
+              <div key={creator.name} className="card space-y-3 p-5">
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900">{creator.name}</h3>
+                  <p className="text-sm text-slate-600">{creator.role}</p>
+                </div>
+
+                {links.length > 0 && (
+                  <p className="flex flex-wrap gap-4 text-sm">
+                    {links.map(([k, v]) =>
+                      k === 'email' ? (
+                        <span key={k} className="flex flex-wrap items-center gap-x-2">
+                          <a
+                            className="font-medium text-teal-800 underline underline-offset-2"
+                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(v)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Email
+                          </a>
+                          <span className="text-slate-700">{v}</span>
+                        </span>
+                      ) : (
+                        <a key={k} className="font-medium text-teal-800 underline underline-offset-2" href={v}>
+                          {k === 'github' ? 'GitHub' : 'LinkedIn'}
+                        </a>
+                      )
+                    )}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <p className="text-sm text-slate-600">
+          ConceptLab started as a way to see every step of the problems taught in class,
+          and it grows one subject at a time.
+        </p>
       </section>
 
       <p><Link to="/" className="font-medium text-teal-800 underline underline-offset-2">Back to the home page</Link></p>

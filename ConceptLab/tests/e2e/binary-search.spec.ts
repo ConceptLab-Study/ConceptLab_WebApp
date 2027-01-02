@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openSubject } from './nav';
 
 // The floating calculator is on every page, so labels are matched by exact role and name.
 const answer = (page: import('@playwright/test').Page) => page.getByRole('region', { name: 'Answer', exact: true });
@@ -51,13 +52,11 @@ test('the floating calculator button does not cover the end of the page on a pho
   expect(last!.y + last!.height).toBeLessThanOrEqual(launcher!.y);
 });
 
-test('the top navigation keeps each item on one line on a phone and the menu lists the page', async ({ page }) => {
+test('the header stays on one line on a phone and the menu lists the page', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 });
   await page.goto('/');
-  const nav = page.getByRole('navigation', { name: 'Main' });
-  for (const box of [await nav.getByRole('link', { name: 'Calculator', exact: true }).boundingBox(), await nav.getByText('Algorithms', { exact: true }).boundingBox()]) {
-    expect(box!.height).toBeLessThan(30);
-  }
-  await nav.getByText('Algorithms', { exact: true }).click();
-  await expect(nav.getByRole('link', { name: 'Binary search', exact: true })).toBeVisible();
+  const header = await page.getByRole('navigation', { name: 'Main' }).boundingBox();
+  expect(header!.height).toBeLessThan(60);
+  const drawer = await openSubject(page, 'Programming and algorithms', 'Searching and sorting');
+  await expect(drawer.getByRole('link', { name: 'Binary search', exact: true })).toBeVisible();
 });

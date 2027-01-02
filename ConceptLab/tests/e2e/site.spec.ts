@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openSubject } from './nav';
 
 const stepText = (page: Page) => page.getByText(/^Step \d+ of \d+$/);
 const stepNo = async (page: Page) => Number(((await stepText(page).textContent()) ?? '').match(/Step (\d+)/)![1]);
@@ -106,22 +107,36 @@ test('all text on the home and About pages is readable in both themes', async ({
   }
 });
 
-test('the Algorithms menu fits a phone: it stays inside the screen and every group can be reached by scrolling down', async ({ page }) => {
-  for (const [w, h] of [[375, 700], [320, 640], [700, 900], [800, 900], [900, 1000]]) {
+test('the subject menu fits small and wide screens and reaches a page', async ({ page }) => {
+  for (const [w, h] of [[375, 700], [320, 640], [700, 900], [900, 1000], [1024, 600], [1280, 720]]) {
     await page.setViewportSize({ width: w, height: h });
     await page.goto('/');
-    await page.getByText('Algorithms', { exact: true }).first().click();
-    const panel = page.getByRole('region', { name: 'Mathematics' }).locator('xpath=ancestor::div[contains(@class,"absolute")][1]');
-    await expect(panel).toBeVisible();
+    await openSubject(page, 'Mathematics and statistics', 'Mathematics');
+    const panel = w < 1024 ? page.getByRole('dialog', { name: 'Menu' }) : page.locator('#subject-menu');
     const box = (await panel.boundingBox())!;
     expect(box.x, `${w}`).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width, `${w}`).toBeLessThanOrEqual(w);
     expect(box.y + box.height, `${w}`).toBeLessThanOrEqual(h + 1);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over).toBeLessThanOrEqual(1);
-    await page.getByRole('link', { name: 'Calculus', exact: true }).first().click();
+    await panel.getByRole('link', { name: 'Calculus', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Calculus' })).toBeVisible();
   }
+});
+
+test('the hamburger menu keeps keyboard focus inside and gives it back on Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  await page.goto('/');
+  const burger = page.getByRole('button', { name: 'Open menu' });
+  await burger.click();
+  const drawer = page.getByRole('dialog', { name: 'Menu' });
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press('Tab');
+    expect(await drawer.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  }
+  await page.keyboard.press('Escape');
+  await expect(drawer).toHaveCount(0);
+  await expect(burger).toBeFocused();
 });
 
 test('search: header button finds a solver, Enter opens it, works on a phone', async ({ page }) => {

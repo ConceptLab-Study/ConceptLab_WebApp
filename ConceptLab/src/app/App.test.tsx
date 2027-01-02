@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
-import { ALGORITHM_PAGES, GROUPS } from './modules';
+import { ALGORITHM_PAGES, GROUPS, SUBJECTS } from './modules';
 
 describe('app shell', () => {
   it('shows the home page with a floating calculator launcher', async () => {
@@ -79,15 +79,17 @@ describe('app shell', () => {
   });
 });
 
-describe('algorithm menu and home page', () => {
-  it('lists every algorithm page, grouped, in the Algorithms menu', async () => {
+describe('subject menu and home page', () => {
+  it('lists every page under its area and subject', async () => {
     const user = userEvent.setup();
     render(<MemoryRouter><App /></MemoryRouter>);
     const nav = screen.getByRole('navigation', { name: 'Main' });
-    await user.click(within(nav).getByText('Algorithms'));
+    await user.click(within(nav).getByRole('button', { name: 'Subjects' }));
     for (const g of GROUPS) {
-      const section = within(nav).getByLabelText(g);
-      const links = within(section).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')]);
+      const { area } = SUBJECTS.find((x) => x.name === g)!;
+      await user.click(within(within(nav).getByRole('group', { name: 'Areas' })).getByRole('button', { name: area }));
+      await user.click(within(within(nav).getByRole('group', { name: 'Subjects in this area' })).getByRole('button', { name: g }));
+      const links = within(within(nav).getByRole('region', { name: g })).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')]);
       expect(links).toEqual(ALGORITHM_PAGES.filter((p) => p.group === g).map((p) => [p.title, p.path]));
     }
   });
@@ -102,23 +104,24 @@ describe('algorithm menu and home page', () => {
     expect(ALGORITHM_PAGES.every((p) => GROUPS.includes(p.group))).toBe(true);
     expect(ALGORITHM_PAGES).toHaveLength(56);
   });
-  it('closes the menu when Escape is pressed', async () => {
+  it('closes the menu when Escape is pressed and returns focus to its button', async () => {
     const user = userEvent.setup();
     render(<MemoryRouter><App /></MemoryRouter>);
-    const nav = screen.getByRole('navigation', { name: 'Main' });
-    const details = nav.querySelector('details')!;
-    await user.click(within(nav).getByText('Algorithms'));
-    expect(details.open).toBe(true);
+    const button = within(screen.getByRole('navigation', { name: 'Main' })).getByRole('button', { name: 'Subjects' });
+    await user.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
     await user.keyboard('{Escape}');
-    expect(details.open).toBe(false);
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(button).toHaveFocus();
   });
   it('closes the menu after choosing a page', async () => {
     const user = userEvent.setup();
     render(<MemoryRouter><App /></MemoryRouter>);
     const nav = screen.getByRole('navigation', { name: 'Main' });
-    await user.click(within(nav).getByText('Algorithms'));
+    await user.click(within(nav).getByRole('button', { name: 'Subjects' }));
+    await user.click(within(nav).getByRole('button', { name: 'Computer systems' }));
     await user.click(within(nav).getByRole('link', { name: 'Disk scheduling' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Disk scheduling' }, { timeout: 5000 })).toBeInTheDocument();
-    expect(nav.querySelector('details')!.open).toBe(false);
+    expect(within(nav).getByRole('button', { name: 'Subjects' })).toHaveAttribute('aria-expanded', 'false');
   });
 });

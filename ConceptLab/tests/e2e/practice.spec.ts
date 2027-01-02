@@ -42,6 +42,7 @@ test('put in order: solve Sum of a list, see the explanation, watch it run', asy
   await run.getByRole('button', { name: 'Next' }).click();
   await expect(run.getByLabel('Variables')).toBeVisible();
   await page.setViewportSize({ width: 320, height: 740 });
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible(); // the header has switched to its small form
   expect(await noSideways(page)).toBe(true);
 });
 
@@ -71,20 +72,22 @@ test('practice: answer questions to the end and get a score with review; phone f
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('Algorithms menu: arrow keys move between links, Escape closes and returns to the button', async ({ page }) => {
+test('Subjects menu: arrow keys move within a column, Escape closes and returns to the button', async ({ page }) => {
   await page.goto('/');
-  await page.getByText('Algorithms', { exact: true }).focus();
+  const button = page.getByRole('button', { name: 'Subjects' });
+  await button.focus();
   await page.keyboard.press('Enter');
-  await page.keyboard.press('ArrowDown');
-  const first = await page.evaluate(() => document.activeElement?.textContent);
+  await page.keyboard.press('Tab');
+  const focused = () => page.evaluate(() => document.activeElement?.textContent);
+  const first = await focused();
   expect(first).toBeTruthy();
   await page.keyboard.press('ArrowDown');
-  const second = await page.evaluate(() => document.activeElement?.textContent);
-  expect(second).not.toBe(first);
+  expect(await focused()).not.toBe(first);
   await page.keyboard.press('ArrowUp');
-  expect(await page.evaluate(() => document.activeElement?.textContent)).toBe(first);
+  expect(await focused()).toBe(first);
   await page.keyboard.press('Escape');
-  expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('SUMMARY');
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('playback: Home and End jump to the first and last step', async ({ page }) => {

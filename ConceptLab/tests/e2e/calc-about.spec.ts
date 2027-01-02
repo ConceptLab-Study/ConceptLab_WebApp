@@ -21,7 +21,8 @@ test('the ×10ⁿ key types E after a number and the result is right', async ({ 
 
 test('About: the Email link points to Gmail compose in a new tab', async ({ page }) => {
   await page.goto('/about');
-  const link = page.getByRole('link', { name: 'Email' });
+  await expect(page.getByRole('link', { name: 'Email' })).toHaveCount(2); // one per creator
+  const link = page.getByRole('link', { name: 'Email' }).first();
   await expect(link).toHaveAttribute('href', /mail\.google\.com\/mail\/\?view=cm/);
   await expect(link).toHaveAttribute('target', '_blank');
 });

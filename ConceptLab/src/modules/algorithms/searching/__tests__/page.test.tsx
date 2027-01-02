@@ -10,8 +10,8 @@ const value = (term: string) => screen.getByText(term, { selector: 'dt' }).nextE
 const activeLine = () => document.querySelector('[aria-current="step"]')?.textContent ?? '';
 const cells = () => [...document.querySelectorAll<HTMLElement>('[aria-label^="Item "]')];
 const isDim = (el: HTMLElement) => el.className.includes('text-slate-600');
-const isActive = (el: HTMLElement) => el.className.includes('bg-teal-700');
-const isDone = (el: HTMLElement) => el.className.includes('bg-teal-50');
+const isActive = (el: HTMLElement) => el.className.includes('bg-brand-700');
+const isDone = (el: HTMLElement) => el.className.includes('bg-brand-50');
 const pick = (user: User, name: string) => user.click(screen.getByRole('button', { name }));
 const next = (user: User, times = 1) => (async () => { for (let i = 0; i < times; i++) await user.click(screen.getByRole('button', { name: 'Next step' })); })();
 const toEnd = () => { const s = screen.getByLabelText('Jump to step') as HTMLInputElement; fireEvent.change(s, { target: { value: s.max } }); };

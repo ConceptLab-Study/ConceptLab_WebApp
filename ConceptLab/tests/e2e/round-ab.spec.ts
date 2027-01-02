@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openSubject } from './nav';
 
 // The floating calculator is on every page, so labels are matched by exact role and name.
 const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -62,18 +63,17 @@ for (const { path, h1, buttons } of PAGES) {
   });
 }
 
-test('menu: opens, lists all 56 pages in ten groups, navigates and closes', async ({ page }) => {
+test('menu: steps through area and subject, navigates and closes', async ({ page }) => {
   await page.goto('/');
-  const nav = page.getByRole('navigation', { name: 'Main' });
-  await nav.getByText('Algorithms', { exact: true }).click();
-  for (const g of ['Basics', 'Data structures', 'Searching and sorting', 'Dynamic programming', 'Graphs', 'Operating systems', 'Statistics', 'Mathematics', 'Your own code']) await expect(nav.getByRole('region', { name: g })).toBeVisible();
-  expect(await nav.getByRole('link').count()).toBe(56 + 5); // ConceptLab, Lessons, Calculator, Compare, About and the pages
+  const nav = await openSubject(page, 'Computer systems', 'Operating systems');
   await nav.getByRole('link', { name: 'Page replacement', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Page replacement' })).toBeVisible();
-  await expect(nav.getByRole('link', { name: 'Disk scheduling', exact: true })).toBeHidden();
-  await nav.getByText('Algorithms', { exact: true }).click();
+  await expect(nav.getByRole('link', { name: 'Disk scheduling', exact: true })).toHaveCount(0);
+  // it reopens on the subject of the page being read
+  await nav.getByRole('button', { name: 'Subjects' }).click();
+  await expect(nav.getByRole('link', { name: 'Disk scheduling', exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(nav.getByRole('link', { name: 'Disk scheduling', exact: true })).toBeHidden();
+  await expect(nav.getByRole('link', { name: 'Disk scheduling', exact: true })).toHaveCount(0);
 });
 
 test('home page links open every page', async ({ page }) => {

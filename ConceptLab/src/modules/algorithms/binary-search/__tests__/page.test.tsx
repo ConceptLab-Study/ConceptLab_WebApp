@@ -13,7 +13,7 @@ const setInputs = (list: string, target: string) => {
 };
 const cells = () => [...document.querySelectorAll<HTMLElement>('[aria-label^="Item "]')];
 const isDim = (el: HTMLElement) => el.className.includes('text-slate-600');
-const isActive = (el: HTMLElement) => el.className.includes('bg-teal-700');
+const isActive = (el: HTMLElement) => el.className.includes('bg-brand-700');
 
 describe('binary search page', () => {
   it('opens on step 1 with the answer for the default example', () => {

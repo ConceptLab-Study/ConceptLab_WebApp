@@ -19,12 +19,32 @@ describe('playback keyboard shortcuts', () => {
     const { fn } = setup();
     fireEvent.keyDown(document.body, { key: 'Home' });
     fireEvent.keyDown(document.body, { key: 'End' });
-    fireEvent.keyDown(document.body, { key: '+' });
-    fireEvent.keyDown(document.body, { key: '-' });
+    const group = screen.getByRole('button', { name: 'Next step' });
+    fireEvent.keyDown(group, { key: '+' });
+    fireEvent.keyDown(group, { key: '-' });
     expect(fn.onJump).toHaveBeenNthCalledWith(1, 0);
     expect(fn.onJump).toHaveBeenNthCalledWith(2, 9);
     expect(fn.onSpeed).toHaveBeenNthCalledWith(1, 2);
     expect(fn.onSpeed).toHaveBeenNthCalledWith(2, 0.5);
+  });
+  it('plus and minus do nothing unless the playback controls have focus (WCAG 2.1.4)', () => {
+    const { fn } = setup();
+    fireEvent.keyDown(document.body, { key: '+' });
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Example' }), { key: '-' });
+    expect(fn.onSpeed).not.toHaveBeenCalled();
+  });
+  it('arrow keys are left to a focused area that scrolls sideways', () => {
+    const { fn } = setup();
+    const box = document.createElement('div');
+    box.style.overflowX = 'auto';
+    Object.defineProperty(box, 'scrollWidth', { value: 500 });
+    Object.defineProperty(box, 'clientWidth', { value: 100 });
+    document.body.appendChild(box);
+    fireEvent.keyDown(box, { key: 'ArrowRight' });
+    fireEvent.keyDown(box, { key: 'Home' });
+    expect(fn.onNext).not.toHaveBeenCalled();
+    expect(fn.onJump).not.toHaveBeenCalled();
+    box.remove();
   });
   it('Home does nothing while the jump slider has focus', () => {
     const { fn } = setup();

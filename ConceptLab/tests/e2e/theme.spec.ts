@@ -77,7 +77,7 @@ test('the theme button overrides the device setting and is remembered', async ({
   await page.getByRole('button', { name: /^Theme: Light/ }).click();
   await expect(html).toHaveAttribute('data-theme', 'dark');
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe('rgb(11, 18, 32)');
+  expect(bg).toBe('rgb(10, 14, 26)');
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', 'dark');
   await expect(page.getByRole('button', { name: /^Theme: Dark/ })).toBeVisible();

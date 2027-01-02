@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openSubject } from './nav';
 
 // The floating calculator is on every page, so labels are matched by exact role and name.
 const sideways = (page: import('@playwright/test').Page) =>
@@ -54,9 +55,8 @@ test('algorithm buttons and nav links are not clipped on a phone', async ({ page
     expect(box!.x + box!.width).toBeLessThanOrEqual(376);
     expect(box!.height).toBeGreaterThanOrEqual(40);
   }
-  const nav = page.getByRole('navigation', { name: 'Main' });
-  await nav.getByText('Algorithms', { exact: true }).click();
-  const sortingLink = await nav.getByRole('link', { name: 'Sorting', exact: true }).boundingBox();
+  const drawer = await openSubject(page, 'Programming and algorithms', 'Searching and sorting');
+  const sortingLink = await drawer.getByRole('link', { name: 'Sorting', exact: true }).boundingBox();
   expect(sortingLink!.height).toBeGreaterThanOrEqual(40);
 });
 

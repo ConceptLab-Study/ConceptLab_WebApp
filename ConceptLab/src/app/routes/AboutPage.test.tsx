@@ -17,15 +17,18 @@ describe('home and about pages', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'About ConceptLab' })).toBeInTheDocument();
     expect(screen.getByText(/Everything runs in your browser/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'About' , current: 'page' })).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'About the creator' })).toHaveTextContent('Sharjeel Memon');
+    expect(screen.getByRole('region', { name: 'About the creators' })).toHaveTextContent('Sharjeel Memon');
   });
   it('the Email link opens a Gmail message in a new tab and the address is shown to copy', async () => {
     render(<MemoryRouter initialEntries={['/about']}><App /></MemoryRouter>);
-    const link = await screen.findByRole('link', { name: 'Email' });
-    expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\/mail\.google\.com\/mail\/\?view=cm&fs=1&to=.+%40.+/));
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
-    expect(screen.getByRole('region', { name: 'About the creator' })).toHaveTextContent('@gmail.com');
+    const links = await screen.findAllByRole('link', { name: 'Email' });
+    expect(links).toHaveLength(2); // one per creator
+    for (const link of links) {
+      expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\/mail\.google\.com\/mail\/\?view=cm&fs=1&to=.+%40.+/));
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
+    }
+    expect(screen.getByRole('region', { name: 'About the creators' })).toHaveTextContent('@gmail.com');
   });
   it('every page has the footer', () => {
     render(<MemoryRouter><App /></MemoryRouter>);

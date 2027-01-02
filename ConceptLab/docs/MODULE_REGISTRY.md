@@ -59,3 +59,5 @@
 | page-tools | `src/app/` (`shareState.ts`, `bookmarks.ts`, `pageMeta.ts`, `components/PageTools.tsx`, `routes/NotFoundPage.tsx`) and `scripts/meta-pages.mjs` | Share link, save pages, print, per-page titles and link previews, page-not-found | Unit and browser tests pass | `docs/CODE_VIEW.md` |
 | graphing | `src/modules/math/graphing/` | Function graphs: four formulas, trace, zoom, roots, peaks, meeting points | Unit, screen and browser tests pass | `docs/PRACTICE.md` |
 | practice | `src/modules/practice/` | Put-in-order and be-the-computer pages built on ten verified snippets and the interpreter | Unit, screen and browser tests pass; every snippet and decoy is run by the tests | `docs/PRACTICE.md` |
+
+Platform changes in 0.48.0 (brand, shared solver layout, subject menu, registry) are listed in `docs/CHANGELOG.md`. To add a subject, see `docs/ADDING_A_SUBJECT.md`.

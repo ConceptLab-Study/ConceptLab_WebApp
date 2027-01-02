@@ -8,7 +8,7 @@ No login. No backend. No database. Everything runs in your browser.
 
 ## What you can do
 
-- **Step through 30+ topics** with Play, Next, Previous, a speed control and keyboard shortcuts (arrow keys, Space).
+- **Step through topics on 56 pages** with Play, Next, Previous, a speed control and keyboard shortcuts (arrow keys, Space).
 - **Use your own input** on every page, or pick a ready-made example, including awkward ones (empty list, duplicates, negative edges).
 - **Read the real C++ code** with the current line highlighted. Lines are kept short enough to read on a phone.
 - **See worked solutions** on the Mathematics pages: Given, Required, numbered steps and a boxed answer in textbook notation.
@@ -95,7 +95,7 @@ New to the project? Read [`GETTING_STARTED.md`](GETTING_STARTED.md).
 
 ## Status
 
-Version 0.47.0. About 1,723 unit tests and 192 browser tests pass. Not yet tested on a real phone.
+Version 0.48.0. 1,727 unit tests and 193 browser tests (Chromium) pass. Not yet tested on a real phone.
 
 ## Author
 

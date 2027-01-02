@@ -1,5 +1,16 @@
 # Known issues and limits
 
+## 0.48.0
+- Checked in Chromium only. Not checked: Firefox, Safari, real phones, screen readers.
+- Code is below the picture, so on a short window you may have to scroll to see the highlighted line while playing.
+- `DiscretePage` still lives inside the discrete maths module; move it to `components/` before a second subject uses it (`docs/ADDING_A_SUBJECT.md`).
+- Six visualizers import types from a module (listed in `app/boundaries.test.ts`).
+- No Content-Security-Policy header is set.
+- Lessons exist only for Searching and sorting.
+- Screenshots in `docs/screenshots/` show the old design.
+
+Older notes below may describe the earlier layout and menu.
+
 ## What has and has not been checked in a browser
 - The 64 browser tests in `tests/e2e/` were run in Chromium and pass. They were run with the same tests and a copy of the config that only points at a pre-installed Chromium, not with `playwright.config.ts` itself. The first run found real bugs (see the changelog for 0.3.0), which were fixed.
 - Every page was looked at in screenshots: home, calculator (scientific, programmer, math tools), bracket matching, binary search, sorting, searching and the seven newest pages (not every algorithm of each), on a desktop-sized window, a 375 px wide window, and in dark mode for the algorithm pages.

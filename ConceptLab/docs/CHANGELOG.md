@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.48.0 (New brand, page flow, subject menu)
+
+- **Brand:** the new ConceptLab logo, blue and navy colours and the Sora font (`@fontsource-variable/sora`, served with the site) replace the indigo and teal flask design. Icons are drawn from Boxicons path data in `components/ui/Icon.tsx`.
+- **Solver pages:** one column, read top to bottom: set up, watch it run, code, method notes. The code no longer sits beside the picture. Bracket matching, binary search, sorting and searching now use the shared `AlgoLayout`.
+- **Navigation:** the menu is now **Subjects** and opens in three steps (area, subject, page). Below 1024 px the header has a menu button that opens a drawer. The playback bar is two rows on a phone.
+- **Registry:** `app/modules.ts` is the one list of areas, subjects and pages, including how each page is loaded. See `docs/ADDING_A_SUBJECT.md`.
+- **Fixes:** dialogs keep focus inside and return it; a page that fails to load or crashes shows a message and a reload button; `+` and `-` change speed only while the playback controls have focus; arrow keys scroll a focused scrolling box; scrolling pictures can be reached by keyboard; the About page's privacy and planned-work text was corrected; all calculator tabs fit on a desktop screen.
+- **Hosting and CI:** basic security headers in `vercel.json`; a GitHub Actions workflow runs unit tests, the build and browser tests.
+
 ## 0.47.0 (Lessons)
 
 - New **Lessons** section (`/learn`, menu link "Lessons"): W3Schools-style pages, written in plain words, in the order that is easiest to learn from: the complete rules first, the example's unsolved picture, the solved example one step at a time, then a question with a hidden answer. Each lesson ends with a button that opens the matching visualizer, plus Previous and Next links and a lesson list beside the text (above it on a phone).

@@ -70,14 +70,14 @@ Click **Open the calculator**, or use the round `=` button at the bottom right o
 
 ### Bracket matching page (Phase 2)
 
-Open http://localhost:5173/algorithms/bracket-matching, or use **Bracket matching** in the **Algorithms** menu.
+Open http://localhost:5173/algorithms/bracket-matching, or use **Bracket matching** in the **Subjects** menu.
 
 | Do this | You should see |
 | --- | --- |
-| Open the page | Input `({[]})`, an answer box saying Balanced, an empty stack, C++ code on the right with the line `stack<pair<char, int>> st;` highlighted, and "Step 1 of 21" |
+| Open the page | Input `({[]})`, an answer box saying Balanced, an empty stack, C++ code further down with the line `stack<pair<char, int>> st;` highlighted, and "Step 1 of 21" |
 | Press **Next** three times | The first `(` is read, then pushed. The stack shows `(`, Pushes is 1, and the highlighted C++ line follows each step |
 | Keep pressing **Next** to the end | Each closing bracket pops the top of the stack, and the final step says Balanced |
-| Press **Prev**, **Reset**, and drag the **Jump to step** slider | The stack, the highlighted character and the C++ code all move together |
+| Press **Previous**, **Reset**, and drag the **Jump to step** slider | The stack, the highlighted character and the C++ code all move together |
 | Press **Play** | The steps advance by themselves and stop at the end. **Pause** stops it. Change **Speed** to 4× and it runs faster |
 | Click the example `([)]` | The answer says `)` at index 2 does not close `[`. Jump to the last step and the wrong bracket is red |
 | Click the example `((())` | Unclosed: the `(` at index 0 is never closed |
@@ -88,31 +88,31 @@ Open http://localhost:5173/algorithms/bracket-matching, or use **Bracket matchin
 
 ### Sorting page (six algorithms)
 
-Open http://localhost:5173/algorithms/sorting, or use **Sorting** in the **Algorithms** menu.
+Open http://localhost:5173/algorithms/sorting, or use **Sorting** in the **Subjects** menu.
 
 | Do this | You should see |
 | --- | --- |
 | Open the page | **Bubble sort** is selected, the list `5, 2, 9, 1, 7, 3, 8, 4` is drawn as bars with the answer "Sorted: 1, 2, 3, 4, 5, 7, 8, 9", and the function line `void bubbleSort(vector<int>& a) {` is highlighted in the C++ code |
 | Press **Next** three times | Two bars turn orange while being compared (5 and 2), then they swap places. The Swaps counter goes to 1 |
-| Press **Prev** | The bars go back and the counter goes back to 0 |
+| Press **Previous** | The bars go back and the counter goes back to 0 |
 | Click each of the six algorithm buttons | Different C++ function, different cost text and a different tip. The answer is always the same sorted list |
 | **Quick sort**, press **Next** | The last bar turns purple and says `pivot`. Later steps compare each bar with it |
 | **Quick sort** with **Already sorted**, jump to the last step | Comparisons is 28 (the worst case, 8·7/2) |
 | **Insertion sort**, press **Next** | A `Key` value appears under the bars. Bars shift right to make room |
-| Jump to the last step (slider, or press End on it) | Every bar is teal and the status says Sorted |
+| Jump to the last step (slider, or press End on it) | Every bar is blue and the status says Sorted |
 | Click **Single item** and **Empty list** | Both work, with 3 or fewer steps |
 | Type `3, x, 1` or more than 30 numbers | A clear red message for each |
 | Phone size and dark mode | The page fits the screen. A 30 number list scrolls inside its own box |
 
 ### Searching page (linear search, two pointers, sliding window)
 
-Open http://localhost:5173/algorithms/searching, or use **Searching** in the **Algorithms** menu.
+Open http://localhost:5173/algorithms/searching, or use **Searching** in the **Subjects** menu.
 
 | Do this | You should see |
 | --- | --- |
 | Open the page | **Linear search**, list `4, 9, 2, 7, 5, 1`, target 7, the answer "7 found at index 3", and cell 0 highlighted with an `i` under it |
 | Press **Next** four times | Cell 0 fades after its comparison ("a[0] = 4 is not 7"), then cell 1 is highlighted. Comparisons counts up |
-| Jump to the last step | Cell 3 is pale teal (the answer), all others faded, status Found, comparisons 4 |
+| Jump to the last step | Cell 3 is pale blue (the answer), all others faded, status Found, comparisons 4 |
 | **Not in the list** | "8 is not in the list", every cell faded at the end |
 | **Duplicates** | Found at index 0: linear search stops at the first match |
 | Click **Two pointers** | A sorted list with `L` under the first cell and `R` under the last. Answer "3 + 11 = 14 (indices 1 and 5)" |
@@ -127,7 +127,7 @@ Open http://localhost:5173/algorithms/searching, or use **Searching** in the **A
 
 ### Stacks and queues, Fibonacci, string matching
 
-Open the **Algorithms** menu in the top bar (or the cards on the home page).
+Open the **Subjects** menu in the top bar (or the cards on the home page).
 
 | Do this | You should see |
 | --- | --- |
@@ -157,24 +157,24 @@ Open the **Algorithms** menu in the top bar (or the cards on the home page).
 | **Reverse**, then press **Next** to the end | Every arrow turns round. The Pointers table ends with head = 9 |
 | **A list with a cycle** | An arrow runs back under the nodes. "Cycle found. It starts at position 1 (value 2)" |
 | **Merge two lists** | Two rows of nodes. Answer 1 → 2 → 3 → 4 → 7 → 8 → 9 → 10 |
-| **Trees**, default textbook tree | In-order 1, 3, 4, 6, 7, 8, 10, 13, 14. Nodes turn teal as they are visited |
+| **Trees**, default textbook tree | In-order 1, 3, 4, 6, 7, 8, 10, 13, 14. Nodes turn blue as they are visited |
 | **AVL insert** with **Several rotations** | "AVL tree with 6 nodes, height 3, 4 rotations". A node turns orange before it is rotated |
 | **BST insert** with **Sorted values** | A straight line, "height 6" |
 | **Graphs**, default textbook graph | BFS order A B C F D E. Click **Dijkstra**: distances 0 7 9 11 20 20. **Prim** and **Kruskal**: tree weight 33 |
 | **Topological sort** | "Directed graph" ticks itself. Order A B C D E F |
 | **Negative edge** example, then **Dijkstra**, then **Bellman-Ford** | A red message about negative weights, then distances S 0, A 2, B 5, C 4 |
 | **Negative cycle** example with Bellman-Ford | "Negative cycle reachable from A" |
-| Every page: **Algorithms** menu, then press **Escape** | The menu closes |
+| Every page: **Subjects** menu, then press **Escape** | The menu closes |
 | Every page on a phone-size window, and in dark mode | The page fits the screen. Process and block colours keep white text readable |
 
 ### Binary search page (first Phase 3 algorithm)
 
-Open http://localhost:5173/algorithms/binary-search, or use **Binary search** in the **Algorithms** menu.
+Open http://localhost:5173/algorithms/binary-search, or use **Binary search** in the **Subjects** menu.
 
 | Do this | You should see |
 | --- | --- |
 | Open the page | A sorted list `2, 5, 8, 12 ...`, target `23`, the answer "23 found at index 5", C++ code with `int low = 0, high = ...` highlighted, and low 0, high 9 |
-| Press **Next** twice | `mid = ⌊(0 + 9) / 2⌋ = 4`. Cell 4 turns dark teal. `L` sits under cell 0, `M` under cell 4, `H` under cell 9 |
+| Press **Next** twice | `mid = ⌊(0 + 9) / 2⌋ = 4`. Cell 4 turns dark blue. `L` sits under cell 0, `M` under cell 4, `H` under cell 9 |
 | Press **Next** three more times | The middle value 16 is smaller than 23, so `low` becomes 5. Cells 0 to 4 fade and the `M` label disappears |
 | Keep going to the end | The range shrinks until `mid` lands on 23, and the last step says "Return 5" with status Found |
 | Click **Not in the list** (target 40) | "40 is not in the list". On the last step every cell is faded and the status says Not found |
@@ -193,7 +193,7 @@ If something behaves differently, write down what you did and what you saw. That
 npm test
 ```
 
-You should see `Test Files 92 passed` and `Tests 1277 passed`. These tests check the maths (including edge cases like dividing by zero), the bracket-matching and binary-search steps, the playback controls and the screens. Run this after every change.
+You should see `Test Files 130 passed` and `Tests 1727 passed`. These tests check the maths (including edge cases like dividing by zero), the bracket-matching and binary-search steps, the playback controls and the screens. Run this after every change.
 
 Other checks:
 
@@ -211,7 +211,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-You should see `155 passed` (it takes about two minutes). The command starts the site by itself, so you do not need `npm run dev` running. These tests were run in Chromium while this project was prepared. They are not a replacement for the manual checks above, because they only check what they were written to check. If one fails, copy the error to your AI coding agent.
+You should see `193 passed` (it takes a few minutes). The command starts the site by itself, so you do not need `npm run dev` running. These tests were run in Chromium while this project was prepared. They are not a replacement for the manual checks above, because they only check what they were written to check. If one fails, copy the error to your AI coding agent.
 
 ## 7. If something goes wrong
 

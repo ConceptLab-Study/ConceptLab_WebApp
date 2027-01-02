@@ -17,7 +17,7 @@ const pages = [
   { path: '/learn', title: 'Lessons', description: 'Short lessons with the rules first, a worked example step by step and a question to try, each linked to a visualizer.' },
   { path: '/compare', title: 'Compare two algorithms', description: 'Run two algorithms side by side on the same input and see which does less work.' },
 ];
-const re = /\{\s*path:\s*'([^']+)',\s*title:\s*(?:'((?:[^'\\]|\\.)*)'|"([^"]*)"),[^}]*?blurb:\s*(?:'((?:[^'\\]|\\.)*)'|"([^"]*)")\s*\}/g;
+const re = /\{\s*path:\s*'([^']+)',\s*title:\s*(?:'((?:[^'\\]|\\.)*)'|"([^"]*)"),[^}]*?blurb:\s*(?:'((?:[^'\\]|\\.)*)'|"([^"]*)")\s*[,}]/g;
 const unescape = (t) => (t ?? '').replace(/\\'/g, "'");
 for (const m of modules.matchAll(re)) {
   pages.push({ path: m[1], title: unescape(m[2] ?? m[3]), description: `${unescape(m[4] ?? m[5])}. Step by step, with the code beside every step.` });

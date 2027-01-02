@@ -2,14 +2,14 @@ import type { ReactNode } from 'react';
 
 export const fieldClass =
   'w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 text-slate-900 placeholder:text-slate-400 ' +
-  'focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:border-teal-600';
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:border-brand-600';
 
 type KeyVariant = 'digit' | 'fn' | 'op' | 'primary' | 'danger';
 const keyStyles: Record<KeyVariant, string> = {
   digit: 'bg-slate-50 text-slate-900 border-slate-300 hover:bg-slate-100',
   fn: 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 text-sm',
   op: 'bg-slate-200 text-slate-900 border-slate-300 hover:bg-slate-300',
-  primary: 'bg-teal-700 text-white border-teal-800 hover:bg-teal-800',
+  primary: 'bg-brand-700 text-white border-brand-hover hover:bg-brand-hover',
   danger: 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100',
 };
 
@@ -26,7 +26,7 @@ export function Key(props: {
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`min-h-11 rounded-md border px-1 py-2 font-medium tabular-nums transition-colors active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${keyStyles[variant]} ${className}`}
+      className={`min-h-11 rounded-md border px-1 py-2 font-medium tabular-nums transition-colors active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${keyStyles[variant]} ${className}`}
     >
       {children}
     </button>
@@ -56,7 +56,7 @@ export function ErrorText({ message }: { message: string | null }) {
 
 export function ResultBox({ children }: { children: ReactNode }) {
   return (
-    <div aria-live="polite" className="rounded-md border border-teal-200 bg-teal-50 px-3 py-2 text-slate-900">
+    <div aria-live="polite" className="rounded-md border border-brand-200 bg-brand-50 px-3 py-2 text-slate-900">
       {children}
     </div>
   );

@@ -1,9 +1,10 @@
+import { PageHeader } from '../../app/components/PageHeader';
 import { useMemo, useState } from 'react';
 import { check, makeBoard, type Card, type Level } from './reorder';
 import { MiniRun } from './MiniRun';
 import { SNIPPETS, snippetById } from './snippets';
 
-const btn = 'rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm hover:bg-slate-200 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
+const btn = 'rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm hover:bg-slate-200 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600';
 const LEVELS: { id: Level; name: string; help: string }[] = [
   { id: 'plain', name: 'Plain English', help: 'Put the sentences in the right order. Each one describes a line of the program.' },
   { id: 'code', name: 'Real lines', help: 'Put the real C++ lines in the right order. The spaces in front of each line are already right.' },
@@ -34,18 +35,15 @@ export function ReorderPage() {
   const text = (c: Card) => (level === 'plain' ? c.plain : c.code);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5 px-4 py-6">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight">Put the algorithm in order</h1>
-        <p className="mt-1 max-w-prose text-slate-700">The lines of a short program have been shuffled. Move them back into the right order. If you get stuck, the page tells you why each line goes where it does.</p>
-      </header>
+    <main className="mx-auto max-w-4xl space-y-5 px-4 py-6">
+      <PageHeader title="Put the algorithm in order" intro={<>The lines of a short program have been shuffled. Move them back into the right order. If you get stuck, the page tells you why each line goes where it does.</>} />
 
       <section aria-label="Choose a task" className="space-y-3">
         <div role="group" aria-label="Algorithm" className="flex flex-wrap gap-2">
-          {SNIPPETS.map((s) => <button key={s.id} type="button" aria-pressed={s.id === id} onClick={() => setId(s.id)} className={`min-h-10 rounded-md border px-3 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${s.id === id ? 'border-teal-800 bg-teal-700 text-white' : 'border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200'}`}>{s.title}</button>)}
+          {SNIPPETS.map((s) => <button key={s.id} type="button" aria-pressed={s.id === id} onClick={() => setId(s.id)} className={`min-h-10 rounded-md border px-3 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${s.id === id ? 'border-brand-hover bg-brand-700 text-white' : 'border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200'}`}>{s.title}</button>)}
         </div>
         <div role="group" aria-label="Level" className="flex flex-wrap gap-2">
-          {LEVELS.map((l) => <button key={l.id} type="button" aria-pressed={l.id === level} onClick={() => setLevel(l.id)} className={`rounded-md border px-3 py-1 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${l.id === level ? 'border-indigo-800 bg-indigo-700 text-white' : 'border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200'}`}>{l.name}</button>)}
+          {LEVELS.map((l) => <button key={l.id} type="button" aria-pressed={l.id === level} onClick={() => setLevel(l.id)} className={`rounded-md border px-3 py-1 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${l.id === level ? 'border-indigo-800 bg-indigo-700 text-white' : 'border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200'}`}>{l.name}</button>)}
         </div>
         <p className="text-sm text-slate-700"><strong>Goal:</strong> {snippet.goal} {lv.help}</p>
       </section>
@@ -90,7 +88,7 @@ export function ReorderPage() {
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <button type="button" className="rounded-md border border-teal-800 bg-teal-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600" onClick={doCheck}>Check my order</button>
+          <button type="button" className="rounded-md border border-brand-hover bg-brand-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600" onClick={doCheck}>Check my order</button>
           <button type="button" className={btn} disabled={verdict.solved} onClick={() => setShown('hint')}>Hint: show the first wrong line</button>
           <button type="button" className={btn} onClick={() => setSeed(seed + 1)}>Shuffle again</button>
         </div>
@@ -101,6 +99,6 @@ export function ReorderPage() {
       </section>
 
       {verdict.solved && shown === 'check' && <MiniRun snippet={snippet} title="Watch your program run" />}
-    </div>
+    </main>
   );
 }

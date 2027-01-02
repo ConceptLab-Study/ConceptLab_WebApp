@@ -7,12 +7,13 @@ import { loadLesson } from './content';
 import type { LessonBody, Picture } from './types';
 import { NotFoundPage } from '../../app/routes/NotFoundPage';
 
-const link = 'rounded px-2 py-1.5 text-sm hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
+const link = 'rounded px-2 py-1.5 text-sm hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600';
 
 export function LessonsIndexPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-900">Lessons</h1>
+      <p className="eyebrow">Learn</p>
+      <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">Lessons</h1>
       <p className="mt-2 text-slate-700">Short lessons in the order that is easiest to learn from: the rules first, then an example you can try before looking, then the same example solved step by step, then a question for you. Every lesson ends with a button that opens the matching visualizer so you can run your own numbers.</p>
       {SUBJECTS.map((s) => (
         <section key={s.id} className="mt-8" aria-labelledby={`sub-${s.id}`}>
@@ -21,7 +22,7 @@ export function LessonsIndexPage() {
           <ol className="mt-3 space-y-2">
             {s.lessons.map((l, i) => (
               <li key={l.id}>
-                <Link to={`/learn/${l.id}`} className="block rounded-lg border border-slate-300 bg-card px-4 py-2.5 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                <Link to={`/learn/${l.id}`} className="block rounded-lg border border-slate-300 bg-card px-4 py-2.5 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
                   <span className="font-medium text-slate-900">{i + 1}. {l.title}</span>
                   <span className="block text-sm text-slate-700">{l.summary}</span>
                 </Link>
@@ -64,21 +65,21 @@ export function LessonPage() {
           <summary className="cursor-pointer text-sm font-semibold text-slate-800 md:cursor-default">{subject.title}</summary>
           <ul className="mt-2 space-y-0.5">
             {subject.lessons.map((l) => (
-              <li key={l.id}><NavLink to={`/learn/${l.id}`} className={({ isActive }) => `block ${link} ${isActive ? 'bg-teal-700 font-medium text-white' : 'text-slate-800'}`}>{l.title}</NavLink></li>
+              <li key={l.id}><NavLink to={`/learn/${l.id}`} className={({ isActive }) => `block ${link} ${isActive ? '!bg-brand-700 font-medium text-white hover:!bg-brand-hover' : 'text-slate-800'}`}>{l.title}</NavLink></li>
             ))}
           </ul>
         </details>
-        <Link to="/learn" className={`mt-3 block ${link} text-teal-800`}>All lessons</Link>
+        <Link to="/learn" className={`mt-3 block ${link} text-brand-text`}>All lessons</Link>
       </nav>
       <main className="min-w-0 flex-1">
-        <p className="text-sm text-slate-700">{meta.subjectTitle}</p>
+        <p className="eyebrow">{meta.subjectTitle}</p>
         <h1 className="text-2xl font-bold text-slate-900">{meta.title}</h1>
         {failed && <p className="mt-4 text-slate-700">This lesson could not be loaded. Try reloading the page.</p>}
         {!body && !failed && <p className="mt-4 text-slate-700">Loading the lesson…</p>}
         {body && <Body b={body} />}
         <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-slate-200 pt-4">
-          {prev ? <Link to={`/learn/${prev.id}`} className="rounded-lg border border-slate-300 px-4 py-2 text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"><span aria-hidden="true">← </span>Previous: {prev.title}</Link> : <span />}
-          {next && <Link to={`/learn/${next.id}`} className="rounded-lg bg-teal-700 px-4 py-2 font-medium text-white hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">Next: {next.title}<span aria-hidden="true"> →</span></Link>}
+          {prev ? <Link to={`/learn/${prev.id}`} className="rounded-lg border border-slate-300 px-4 py-2 text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"><span aria-hidden="true">← </span>Previous: {prev.title}</Link> : <span />}
+          {next && <Link to={`/learn/${next.id}`} className="rounded-lg bg-brand-700 px-4 py-2 font-medium text-white hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">Next: {next.title}<span aria-hidden="true"> →</span></Link>}
         </div>
       </main>
     </div>
@@ -118,7 +119,7 @@ function Body({ b }: { b: LessonBody }) {
               </li>
             ))}
           </ol>
-          <p className="mt-4 rounded-lg bg-teal-50 px-3 py-2 font-medium text-slate-900">{b.example.result}</p>
+          <p className="mt-4 rounded-lg bg-brand-50 px-3 py-2 font-medium text-slate-900">{b.example.result}</p>
         </>
       )}
       {b.notes && (<><h2 className={h2}>Good to know</h2><ul className="mt-2 list-disc space-y-1 pl-6 text-slate-800">{b.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></>)}
@@ -129,7 +130,7 @@ function Body({ b }: { b: LessonBody }) {
         <p className="mt-2 text-slate-800">{b.question.answer}</p>
       </details>
       <div className="mt-6">
-        <Link to={b.tryIt.path} className="inline-block rounded-lg bg-teal-700 px-5 py-2.5 font-medium text-white hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">{b.tryIt.label}<span aria-hidden="true"> →</span></Link>
+        <Link to={b.tryIt.path} className="inline-block rounded-lg bg-brand-700 px-5 py-2.5 font-medium text-white hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">{b.tryIt.label}<span aria-hidden="true"> →</span></Link>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { PageHeader } from '../../../app/components/PageHeader';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useExecution } from '../../../engine/execution';
 import { PlaybackControls } from '../../../components/playback/PlaybackControls';
@@ -9,7 +10,7 @@ import { EXAMPLES } from './examples';
 import { AI_ENABLED, convertWithAI, DEFAULT_MODEL, MAX_INPUT, readKey, saveKey } from './ai';
 
 const CODE_LIMIT = MAX_INPUT;
-const focusRing = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
+const focusRing = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600';
 const btn = `rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm hover:bg-slate-200 ${focusRing}`;
 
 function ArrayVar({ v, changed, cells, indexVars }: { v: VarView; changed: boolean; cells?: number[]; indexVars: [string, number][] }) {
@@ -54,7 +55,7 @@ function Variables({ frame, changed, cells, indexNames, title }: { frame: FrameV
       {scalars.length > 0 && (
         <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
           {scalars.map((v) => (
-            <div key={v.name} className={`flex gap-2 rounded px-1 ${changed.includes(v.name) ? 'bg-teal-100 text-slate-900' : ''}`}>
+            <div key={v.name} className={`flex gap-2 rounded px-1 ${changed.includes(v.name) ? 'bg-brand-100 text-slate-900' : ''}`}>
               <dt className="font-mono text-slate-700">{v.name}</dt>
               <dd className="font-mono tabular-nums">{fmt(v.value, true)}</dd>
             </div>
@@ -110,13 +111,8 @@ export function CustomPage({ aiEnabled = AI_ENABLED }: { aiEnabled?: boolean } =
   const dirty = code !== ran;
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 p-4">
-      <header>
-        <h1 className="text-2xl font-semibold">Your own algorithm</h1>
-        <p className="mt-1 max-w-prose text-slate-700">
-          Paste your own code and step through it line by line, with every variable shown. It reads C++ and JavaScript style code.{aiEnabled && ' Pseudocode or other languages can be rewritten by the optional AI button.'}
-        </p>
-      </header>
+    <main className="mx-auto max-w-4xl space-y-6 p-4">
+      <PageHeader title="Your own algorithm" intro={<>Paste your own code and step through it line by line, with every variable shown. It reads C++ and JavaScript style code.{aiEnabled && ' Pseudocode or other languages can be rewritten by the optional AI button.'}</>} />
 
       <section aria-label="Quick reference" className="grid grid-cols-1 gap-3 rounded-md border border-slate-200 bg-slate-100 p-4 text-sm text-slate-800 md:grid-cols-3">
         <div>
@@ -145,11 +141,11 @@ export function CustomPage({ aiEnabled = AI_ENABLED }: { aiEnabled?: boolean } =
             autoCapitalize="off"
             autoCorrect="off"
             aria-label="Your code"
-            className="w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-sm leading-relaxed text-slate-900 focus:outline-none focus-visible:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-600"
+            className="w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-sm leading-relaxed text-slate-900 focus:outline-none focus-visible:border-brand-600 focus-visible:ring-2 focus-visible:ring-brand-600"
           />
         </label>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => setRan(code)} className={`rounded-md bg-teal-700 px-4 py-1.5 font-medium text-white hover:bg-teal-800 ${focusRing}`}>Run and step through</button>
+          <button type="button" onClick={() => setRan(code)} className={`rounded-md bg-brand-700 px-4 py-1.5 font-medium text-white hover:bg-brand-hover ${focusRing}`}>Run and step through</button>
           {dirty && <span className="text-sm text-amber-800">The code changed. Press Run to update the steps.</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Examples">
@@ -171,12 +167,12 @@ export function CustomPage({ aiEnabled = AI_ENABLED }: { aiEnabled?: boolean } =
             <label className="block">
               <span className="mb-1 block font-medium text-slate-700">Your AI key (Anthropic API key)</span>
               <input type="password" value={key} onChange={(e) => setKey(e.target.value)} autoComplete="off" spellCheck={false} aria-label="AI key" placeholder="sk-ant-…"
-                className="w-full rounded-md border border-slate-300 bg-card px-3 py-2 font-mono text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600" />
+                className="w-full rounded-md border border-slate-300 bg-card px-3 py-2 font-mono text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600" />
             </label>
             <label className="block">
               <span className="mb-1 block font-medium text-slate-700">Model</span>
               <input value={model} onChange={(e) => setModel(e.target.value)} spellCheck={false} aria-label="Model"
-                className="w-full rounded-md border border-slate-300 bg-card px-3 py-2 font-mono text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600" />
+                className="w-full rounded-md border border-slate-300 bg-card px-3 py-2 font-mono text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600" />
             </label>
           </div>
           <label className="flex items-center gap-2">
@@ -188,7 +184,7 @@ export function CustomPage({ aiEnabled = AI_ENABLED }: { aiEnabled?: boolean } =
             {trace.error && <button type="button" disabled={busy} onClick={() => convert(`${trace.error!.message} (line ${trace.error!.line})`)} className={`${btn} disabled:opacity-60`}>Fix this error with AI</button>}
             {busy && <button type="button" onClick={() => abort.current?.abort()} className={btn}>Stop</button>}
           </div>
-          {aiMsg && <p role={aiMsg.ok ? 'status' : 'alert'} className={aiMsg.ok ? 'text-teal-800' : 'text-rose-800'}>{aiMsg.text}</p>}
+          {aiMsg && <p role={aiMsg.ok ? 'status' : 'alert'} className={aiMsg.ok ? 'text-brand-text' : 'text-rose-800'}>{aiMsg.text}</p>}
         </div>
       </details>}
 
@@ -206,7 +202,7 @@ export function CustomPage({ aiEnabled = AI_ENABLED }: { aiEnabled?: boolean } =
 
       {step && top && (
         <>
-          <section aria-label="Answer" className="rounded-md border border-teal-200 bg-teal-50 px-4 py-3">
+          <section aria-label="Answer" className="rounded-md border border-brand-200 bg-brand-50 px-4 py-3">
             <p className="text-sm text-slate-600">Output (whole run)</p>
             <pre className="whitespace-pre-wrap font-mono text-lg font-semibold">{trace.output || (trace.error ? '(stopped by an error)' : '(nothing printed)')}</pre>
             {trace.returned !== null && <p className="text-sm text-slate-700">main returned {trace.returned}</p>}

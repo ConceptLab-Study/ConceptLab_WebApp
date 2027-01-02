@@ -1,10 +1,10 @@
 import type { SyncState } from '../../modules/algorithms/synchronization/solver';
 
 const FILL = {
-  ready: { background: '#f1f5f9', color: '#0f172a', borderColor: '#cbd5e1' },
-  running: { background: '#5eead4', color: '#0f172a', borderColor: '#0f766e' },
-  blocked: { background: '#fecdd3', color: '#7f1d1d', borderColor: '#e11d48' },
-  eating: { background: '#86efac', color: '#0f172a', borderColor: '#15803d' },
+  ready: { background: 'var(--viz-idle-2)', color: 'var(--viz-ink)', borderColor: 'var(--viz-grid-2)' },
+  running: { background: 'var(--viz-active)', color: 'var(--viz-ink)', borderColor: 'var(--viz-primary)' },
+  blocked: { background: 'var(--viz-bad)', color: 'var(--viz-bad-ink)', borderColor: 'var(--viz-bad-line)' },
+  eating: { background: 'var(--viz-good)', color: 'var(--viz-ink)', borderColor: 'var(--viz-good-line)' },
 } as const;
 
 /** Threads (with their next instruction), semaphores with their waiting queues, and the buffer. Fixed fills keep it readable in both themes. */
@@ -29,7 +29,7 @@ export function SyncBoard({ state }: { state: SyncState }) {
           <div className="mb-1 text-xs font-medium text-slate-700">Buffer ({s.buffer.items} of {s.buffer.capacity})</div>
           <ol aria-label="Buffer" className="flex gap-1">
             {Array.from({ length: s.buffer.capacity }, (_, i) => (
-              <li key={i} data-testid="buffer-slot" data-filled={i < s.buffer!.items} style={i < s.buffer!.items ? { background: '#fde68a', color: '#0f172a', borderColor: '#d97706' } : FILL.ready} className="flex h-9 w-9 items-center justify-center rounded border font-mono text-xs">{i < s.buffer!.items ? 'item' : ''}</li>
+              <li key={i} data-testid="buffer-slot" data-filled={i < s.buffer!.items} style={i < s.buffer!.items ? { background: 'var(--viz-warn)', color: 'var(--viz-ink)', borderColor: 'var(--viz-warn-line)' } : FILL.ready} className="flex h-9 w-9 items-center justify-center rounded border font-mono text-xs">{i < s.buffer!.items ? 'item' : ''}</li>
             ))}
           </ol>
         </div>

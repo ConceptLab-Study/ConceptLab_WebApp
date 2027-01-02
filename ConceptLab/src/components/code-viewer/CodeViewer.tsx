@@ -60,7 +60,7 @@ export function CodeViewer({ title = 'C++ code', lines, activeLine, languages = 
                   type="button"
                   aria-pressed={lang === l}
                   onClick={() => choose(l)}
-                  className={`px-2 py-1 ${lang === l ? 'bg-teal-700 text-white' : 'text-slate-700 hover:bg-slate-100'}`}
+                  className={`px-2 py-1 ${lang === l ? 'bg-brand-700 text-white' : 'text-slate-700 hover:bg-slate-100'}`}
                 >
                   {LABELS[l]}
                 </button>
@@ -87,9 +87,9 @@ export function CodeViewer({ title = 'C++ code', lines, activeLine, languages = 
           <li
             key={i}
             aria-current={l.active ? 'step' : undefined}
-            className={`flex border-l-4 pr-3 ${l.active ? 'border-teal-700 bg-teal-50 text-slate-900' : 'border-transparent text-slate-700'}`}
+            className={`flex border-l-4 pr-3 ${l.active ? 'border-brand-700 bg-brand-50 text-slate-900' : 'border-transparent text-slate-700'}`}
           >
-            <span aria-hidden="true" className="w-8 shrink-0 select-none pr-2 text-right tabular-nums text-slate-500">{i + 1}</span>
+            <span aria-hidden="true" className={`w-8 shrink-0 select-none pr-2 text-right tabular-nums ${l.active ? 'text-slate-700' : 'text-slate-500'}`}>{i + 1}</span>
             <pre className="whitespace-pre">{l.text}</pre>
           </li>
         ))}

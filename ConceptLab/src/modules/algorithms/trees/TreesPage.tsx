@@ -80,7 +80,7 @@ export function TreesPage() {
                 <h3 className="mb-1 font-medium text-slate-700">{STACK_LABEL[id]}</h3>
                 {st.stack.length === 0
                   ? <p className="text-slate-500">empty</p>
-                  : <ul aria-label={STACK_LABEL[id]} className="flex flex-wrap gap-1">{st.stack.map((t, i) => <li key={`${t}-${i}`} className="rounded border border-teal-600 bg-teal-50 px-2 py-0.5 font-mono">{nm(t)}</li>)}</ul>}
+                  : <ul aria-label={STACK_LABEL[id]} className="flex flex-wrap gap-1">{st.stack.map((t, i) => <li key={`${t}-${i}`} className="rounded border border-brand-600 bg-brand-50 px-2 py-0.5 font-mono">{nm(t)}</li>)}</ul>}
               </div>
             )}
             {(id === 'insert' || id === 'avl') && (
@@ -88,7 +88,7 @@ export function TreesPage() {
                 <h3 className="mb-1 font-medium text-slate-700">Recursion path</h3>
                 {st.stack.length === 0
                   ? <p className="text-slate-500">empty</p>
-                  : <ul aria-label="Recursion path" className="flex flex-wrap gap-1">{st.stack.map((t, i) => <li key={`${t}-${i}`} className="rounded border border-teal-600 bg-teal-50 px-2 py-0.5 font-mono">{nm(t)}</li>)}</ul>}
+                  : <ul aria-label="Recursion path" className="flex flex-wrap gap-1">{st.stack.map((t, i) => <li key={`${t}-${i}`} className="rounded border border-brand-600 bg-brand-50 px-2 py-0.5 font-mono">{nm(t)}</li>)}</ul>}
               </div>
             )}
             {traversal && (
@@ -103,8 +103,8 @@ export function TreesPage() {
         </div>
       ),
       legend: <>
-        <Swatch className="border-teal-700 bg-teal-100">visited</Swatch>
-        <Swatch className="border-teal-700 bg-slate-50">current (thick ring)</Swatch>
+        <Swatch className="border-brand-700 bg-brand-100">visited</Swatch>
+        <Swatch className="border-brand-700 bg-slate-50">current (thick ring)</Swatch>
         <Swatch className="border-amber-700 bg-amber-100">found or successor</Swatch>
         <Swatch className="border-sky-700 bg-sky-100">new node</Swatch>
         <Swatch className="border-rose-700 bg-rose-100">being deleted</Swatch>

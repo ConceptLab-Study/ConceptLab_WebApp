@@ -16,7 +16,7 @@ const MIN_BAR_PX = 10;
 const toneClass: Record<BarTone, string> = {
   default: 'bg-slate-500',
   active: 'bg-amber-500',
-  done: 'bg-teal-600',
+  done: 'bg-brand-600',
   marked: 'bg-indigo-500',
   dim: 'bg-slate-300',
 };
@@ -48,7 +48,7 @@ export function BarChart({ values, tones = {}, pointers = {}, label = 'Bar', emp
               />
             </div>
             <span className="mt-0.5 text-xs tabular-nums text-slate-500">{i}</span>
-            <span className="h-4 text-xs font-medium text-teal-800">{pointers[i] ?? ''}</span>
+            <span className="h-4 text-xs font-medium text-brand-text">{pointers[i] ?? ''}</span>
           </li>
         );
       })}

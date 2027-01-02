@@ -18,7 +18,7 @@ export function BankersTable({ processes, resources, alloc, max, need, finish, c
   const group = (name: string, rows: readonly (readonly number[])[], i: number, flagShort = false) =>
     resources.map((_, j) => {
       const bad = flagShort && i === current && short.includes(j);
-      const style = bad ? { background: '#fecdd3', color: '#7f1d1d', borderColor: '#e11d48' } : i === current ? { background: '#5eead4', color: '#0f172a', borderColor: '#0f766e' } : finish[i] ? { background: '#e2e8f0', color: '#334155', borderColor: '#cbd5e1' } : { background: '#f1f5f9', color: '#0f172a', borderColor: '#cbd5e1' };
+      const style = bad ? { background: 'var(--viz-bad)', color: 'var(--viz-bad-ink)', borderColor: 'var(--viz-bad-line)' } : i === current ? { background: 'var(--viz-active)', color: 'var(--viz-ink)', borderColor: 'var(--viz-primary)' } : finish[i] ? { background: 'var(--viz-grid)', color: 'var(--viz-ink-2)', borderColor: 'var(--viz-grid-2)' } : { background: 'var(--viz-idle-2)', color: 'var(--viz-ink)', borderColor: 'var(--viz-grid-2)' };
       return <td key={`${name}${j}`} style={style} aria-label={`${processes[i]} ${name} ${resources[j]}: ${rows[i][j]}`} className="min-w-8 border px-2 py-1 text-center font-mono">{rows[i][j]}</td>;
     });
   return (

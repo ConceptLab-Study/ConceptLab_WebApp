@@ -47,7 +47,7 @@ export function UnitConverter() {
           type="button"
           aria-label="Swap units"
           onClick={() => { setFrom(to); setTo(from); }}
-          className="mb-0.5 min-h-10 rounded-md border border-slate-300 bg-slate-100 px-3 hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+          className="mb-0.5 min-h-10 rounded-md border border-slate-300 bg-slate-100 px-3 hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
         >
           ⇄
         </button>

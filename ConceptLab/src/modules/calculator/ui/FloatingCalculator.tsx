@@ -1,3 +1,4 @@
+import { Icon } from '../../../components/ui/Icon';
 import { useEffect, useRef, useState } from 'react';
 import { CalculatorPanel } from './CalculatorPanel';
 
@@ -44,9 +45,9 @@ export function FloatingCalculator() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Minimise calculator"
-            className="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+            className="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
           >
-            ✕
+            <Icon name="close" />
           </button>
         </div>
         <CalculatorPanel />
@@ -58,9 +59,9 @@ export function FloatingCalculator() {
         aria-expanded={open}
         aria-controls="floating-calculator-panel"
         aria-label={open ? 'Close calculator' : 'Open calculator'}
-        className={`${open ? 'max-sm:hidden ' : ''}fixed bottom-4 right-4 z-50 flex size-12 items-center justify-center rounded-full bg-teal-700 text-xl font-semibold text-white shadow-lg hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-teal-600`}
+        className={`${open ? 'max-sm:hidden ' : ''}fixed bottom-4 right-4 z-50 flex size-12 items-center justify-center rounded-full bg-brand-700 text-xl font-semibold text-white shadow-lg hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-600`}
       >
-        {open ? '✕' : '='}
+        <Icon name={open ? 'close' : 'calculator'} size={22} />
       </button>
     </>
   );

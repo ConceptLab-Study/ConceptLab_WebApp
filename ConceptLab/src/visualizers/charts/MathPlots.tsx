@@ -1,8 +1,8 @@
 import type { Plot } from '../../modules/statistics/shared/viz';
 import { fmt } from '../../modules/statistics/shared/viz';
 
-const W = 640, PAD = 44, INK = '#0f172a';
-const TONE = { a: '#0f766e', b: '#b45309', c: '#be123c' } as const;
+const W = 640, PAD = 44, INK = 'var(--viz-ink)';
+const TONE = { a: 'var(--viz-primary)', b: 'var(--viz-amber)', c: 'var(--viz-bad-line)' } as const;
 const ticks = (lo: number, hi: number, n = 5) => Array.from({ length: n }, (_, i) => lo + ((hi - lo) * i) / (n - 1));
 const finite = (v: number) => Number.isFinite(v);
 
@@ -44,10 +44,10 @@ export function FnPlot({ p }: { p: Extract<Plot, { kind: 'fn' }> }) {
   const yAxisX = x0 <= 0 && x1 >= 0 ? px(0) : PAD;
   return (
     <svg role="img" aria-label="Function graph" viewBox={`0 0 ${W} ${H}`} className="mx-auto block w-full" style={{ minWidth: 420 }}>
-      {(p.fill ?? []).map((f, i) => <path key={i} data-testid="shade" d={area(f.from, f.to)} fill="#99f6e4" opacity={0.7} />)}
-      {(p.rects ?? []).map((r, i) => <rect key={i} data-testid="riemann-rect" x={px(r.x0)} y={Math.min(py(0), py(r.y))} width={Math.max(0.5, px(r.x1) - px(r.x0))} height={Math.abs(py(r.y) - py(0))} fill="#c7d2fe" stroke="#4338ca" strokeWidth={0.8} opacity={0.75} />)}
-      <line x1={PAD} y1={py(0)} x2={W - PAD} y2={py(0)} stroke="#64748b" />
-      <line x1={yAxisX} y1={T} x2={yAxisX} y2={B} stroke="#64748b" />
+      {(p.fill ?? []).map((f, i) => <path key={i} data-testid="shade" d={area(f.from, f.to)} fill="var(--viz-done)" opacity={0.7} />)}
+      {(p.rects ?? []).map((r, i) => <rect key={i} data-testid="riemann-rect" x={px(r.x0)} y={Math.min(py(0), py(r.y))} width={Math.max(0.5, px(r.x1) - px(r.x0))} height={Math.abs(py(r.y) - py(0))} fill="var(--viz-violet-soft)" stroke="var(--viz-violet)" strokeWidth={0.8} opacity={0.75} />)}
+      <line x1={PAD} y1={py(0)} x2={W - PAD} y2={py(0)} stroke="var(--viz-axis)" />
+      <line x1={yAxisX} y1={T} x2={yAxisX} y2={B} stroke="var(--viz-axis)" />
       {ticks(x0, x1).map((t, i) => <text key={i} x={px(t)} y={B + 16} textAnchor="middle" fontSize={11} fill={INK}>{fmt(t)}</text>)}
       {ticks(y0, y1, 5).map((t, i) => <text key={i} x={PAD - 6} y={py(t) + 4} textAnchor="end" fontSize={10} fill={INK}>{fmt(Math.round(t * 100) / 100)}</text>)}
       {(p.vlines ?? []).map((m, i) => (
@@ -55,9 +55,9 @@ export function FnPlot({ p }: { p: Extract<Plot, { kind: 'fn' }> }) {
           {m.label && <text x={px(m.x)} y={T - 6 + (i % 2) * 0} textAnchor="middle" fontSize={10} fontWeight={600} fill={TONE[m.tone ?? 'b']}>{m.label}</text>}</g>
       ))}
       {(p.curves ?? []).map((c, i) => <path key={i} d={path(c.xs, c.ys)} fill="none" stroke={TONE[c.tone ?? 'b']} strokeWidth={2} strokeDasharray="6 4"><title>{c.label}</title></path>)}
-      <path d={path(p.xs, p.ys)} fill="none" stroke="#0f766e" strokeWidth={2.5} />
+      <path d={path(p.xs, p.ys)} fill="none" stroke="var(--viz-primary)" strokeWidth={2.5} />
       {(p.points ?? []).map((q, i) => (
-        <g key={i} data-testid="fn-point"><circle cx={px(q.x)} cy={py(q.y)} r={5} fill={TONE[q.tone ?? 'c']} stroke="#fff" strokeWidth={1.5} />
+        <g key={i} data-testid="fn-point"><circle cx={px(q.x)} cy={py(q.y)} r={5} fill={TONE[q.tone ?? 'c']} stroke="var(--viz-surface)" strokeWidth={1.5} />
           {q.label && <text x={px(q.x) + 8} y={py(q.y) - 8 - (i % 2) * 11} fontSize={10} fontWeight={600} fill={TONE[q.tone ?? 'c']}>{q.label}</text>}</g>
       ))}
     </svg>
@@ -73,23 +73,23 @@ export function ContourPlot({ p }: { p: Extract<Plot, { kind: 'contour' }> }) {
   const S = 360, left = 60, top = 14;
   const px = (v: number) => left + ((v - p.x0) / (p.x1 - p.x0)) * S;
   const py = (v: number) => top + S - ((v - p.y0) / (p.y1 - p.y0)) * S;
-  const col = (v: number) => (finite(v) ? SEQ[Math.min(SEQ.length - 1, Math.floor(((v - lo) / (hi - lo || 1)) * SEQ.length))] : '#e2e8f0');
+  const col = (v: number) => (finite(v) ? SEQ[Math.min(SEQ.length - 1, Math.floor(((v - lo) / (hi - lo || 1)) * SEQ.length))] : 'var(--viz-grid)');
   const cw = S / cols, ch = S / rows;
   return (
     <svg role="img" aria-label="Contour plot" viewBox={`0 0 ${W} ${S + 40}`} className="mx-auto block w-full" style={{ minWidth: 420 }}>
-      <defs><marker id="ctr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#be123c" /></marker></defs>
+      <defs><marker id="ctr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--viz-bad-line)" /></marker></defs>
       {p.z.map((r, i) => r.map((v, j) => <rect key={`${i}-${j}`} x={left + j * cw} y={top + S - (i + 1) * ch} width={cw + 0.4} height={ch + 0.4} fill={col(v)} />))}
-      <rect x={left} y={top} width={S} height={S} fill="none" stroke="#64748b" />
+      <rect x={left} y={top} width={S} height={S} fill="none" stroke="var(--viz-axis)" />
       {ticks(p.x0, p.x1).map((t, i) => <text key={i} x={px(t)} y={top + S + 14} textAnchor="middle" fontSize={10} fill={INK}>{fmt(Math.round(t * 100) / 100)}</text>)}
       {ticks(p.y0, p.y1).map((t, i) => <text key={i} x={left - 6} y={py(t) + 4} textAnchor="end" fontSize={10} fill={INK}>{fmt(Math.round(t * 100) / 100)}</text>)}
       <text x={left + S + 14} y={top + 12} fontSize={10} fill={INK}>darker = higher</text>
       <text x={left + S + 14} y={top + 26} fontSize={10} fill={INK}>{`${fmt(lo)} to ${fmt(hi)}`}</text>
-      {p.box && <rect data-testid="region" x={px(p.box.x0)} y={py(p.box.y1)} width={px(p.box.x1) - px(p.box.x0)} height={py(p.box.y0) - py(p.box.y1)} fill="none" stroke="#b45309" strokeWidth={2.5} strokeDasharray="6 4" />}
-      {(p.lines ?? []).length > 0 && <path data-testid="constraint" d={(p.lines ?? []).map(([a, b, c, d]) => `M${px(a).toFixed(1)},${py(b).toFixed(1)}L${px(c).toFixed(1)},${py(d).toFixed(1)}`).join('')} stroke="#b45309" strokeWidth={2.5} fill="none" />}
-      {p.path && p.path.length > 1 && <path data-testid="descent-path" d={p.path.map((q, i) => `${i ? 'L' : 'M'}${px(q.x).toFixed(1)},${py(q.y).toFixed(1)}`).join('')} fill="none" stroke="#fff" strokeWidth={4} opacity={0.9} />}
-      {p.path && p.path.length > 1 && <path d={p.path.map((q, i) => `${i ? 'L' : 'M'}${px(q.x).toFixed(1)},${py(q.y).toFixed(1)}`).join('')} fill="none" stroke="#be123c" strokeWidth={2} />}
-      {(p.arrows ?? []).map((a, i) => <g key={i} data-testid="gradient-arrow"><line x1={px(a.x)} y1={py(a.y)} x2={px(a.x + a.dx)} y2={py(a.y + a.dy)} stroke="#be123c" strokeWidth={2.5} markerEnd="url(#ctr-arrow)" />{a.label && <text x={px(a.x + a.dx) + 6} y={py(a.y + a.dy) - 6} fontSize={11} fontWeight={700} fill="#be123c" stroke="#fff" strokeWidth={3} paintOrder="stroke">{a.label}</text>}</g>)}
-      {(p.points ?? []).map((q, i) => <g key={i} data-testid="ctr-point"><circle cx={px(q.x)} cy={py(q.y)} r={5} fill={TONE[q.tone ?? 'c']} stroke="#fff" strokeWidth={1.5} />{q.label && <text x={px(q.x) + 8} y={py(q.y) - 8} fontSize={10} fontWeight={700} fill={INK} stroke="#fff" strokeWidth={3} paintOrder="stroke">{q.label}</text>}</g>)}
+      {p.box && <rect data-testid="region" x={px(p.box.x0)} y={py(p.box.y1)} width={px(p.box.x1) - px(p.box.x0)} height={py(p.box.y0) - py(p.box.y1)} fill="none" stroke="var(--viz-amber)" strokeWidth={2.5} strokeDasharray="6 4" />}
+      {(p.lines ?? []).length > 0 && <path data-testid="constraint" d={(p.lines ?? []).map(([a, b, c, d]) => `M${px(a).toFixed(1)},${py(b).toFixed(1)}L${px(c).toFixed(1)},${py(d).toFixed(1)}`).join('')} stroke="var(--viz-amber)" strokeWidth={2.5} fill="none" />}
+      {p.path && p.path.length > 1 && <path data-testid="descent-path" d={p.path.map((q, i) => `${i ? 'L' : 'M'}${px(q.x).toFixed(1)},${py(q.y).toFixed(1)}`).join('')} fill="none" stroke="var(--viz-surface)" strokeWidth={4} opacity={0.9} />}
+      {p.path && p.path.length > 1 && <path d={p.path.map((q, i) => `${i ? 'L' : 'M'}${px(q.x).toFixed(1)},${py(q.y).toFixed(1)}`).join('')} fill="none" stroke="var(--viz-bad-line)" strokeWidth={2} />}
+      {(p.arrows ?? []).map((a, i) => <g key={i} data-testid="gradient-arrow"><line x1={px(a.x)} y1={py(a.y)} x2={px(a.x + a.dx)} y2={py(a.y + a.dy)} stroke="var(--viz-bad-line)" strokeWidth={2.5} markerEnd="url(#ctr-arrow)" />{a.label && <text x={px(a.x + a.dx) + 6} y={py(a.y + a.dy) - 6} fontSize={11} fontWeight={700} fill="var(--viz-bad-line)" stroke="var(--viz-surface)" strokeWidth={3} paintOrder="stroke">{a.label}</text>}</g>)}
+      {(p.points ?? []).map((q, i) => <g key={i} data-testid="ctr-point"><circle cx={px(q.x)} cy={py(q.y)} r={5} fill={TONE[q.tone ?? 'c']} stroke="var(--viz-surface)" strokeWidth={1.5} />{q.label && <text x={px(q.x) + 8} y={py(q.y) - 8} fontSize={10} fontWeight={700} fill={INK} stroke="var(--viz-surface)" strokeWidth={3} paintOrder="stroke">{q.label}</text>}</g>)}
     </svg>
   );
 }
@@ -103,13 +103,13 @@ export function VectorPlot({ p }: { p: Extract<Plot, { kind: 'vectors' }> }) {
   return (
     <svg role="img" aria-label="Vector plot" viewBox={`0 0 ${W} ${S + 24}`} className="mx-auto block w-full" style={{ minWidth: 420 }}>
       <defs>{(['a', 'b', 'c'] as const).map((t) => <marker key={t} id={`vec-${t}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill={TONE[t]} /></marker>)}</defs>
-      {grid.map((g) => <g key={g}><line x1={px(g)} y1={top} x2={px(g)} y2={top + S} stroke={g === 0 ? '#64748b' : '#e2e8f0'} /><line x1={left} y1={py(g)} x2={left + S} y2={py(g)} stroke={g === 0 ? '#64748b' : '#e2e8f0'} />
+      {grid.map((g) => <g key={g}><line x1={px(g)} y1={top} x2={px(g)} y2={top + S} stroke={g === 0 ? 'var(--viz-axis)' : 'var(--viz-grid)'} /><line x1={left} y1={py(g)} x2={left + S} y2={py(g)} stroke={g === 0 ? 'var(--viz-axis)' : 'var(--viz-grid)'} />
         {g !== 0 && <text x={px(g)} y={py(0) + 12} textAnchor="middle" fontSize={9} fill={INK}>{g}</text>}</g>)}
       {(p.polygons ?? []).map((q, i) => <polygon key={i} data-testid="polygon" points={q.pts.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ')} fill={q.dashed ? 'none' : TONE[q.tone ?? 'a']} fillOpacity={0.15} stroke={TONE[q.tone ?? 'a']} strokeWidth={1.8} strokeDasharray={q.dashed ? '5 4' : undefined} />)}
       {p.vectors.map((v, i) => {
         const [fx, fy] = v.from ?? [0, 0], t = v.tone ?? 'a';
         return <g key={i} data-testid="vector"><line x1={px(fx)} y1={py(fy)} x2={px(fx + v.x)} y2={py(fy + v.y)} stroke={TONE[t]} strokeWidth={2.5} markerEnd={`url(#vec-${t})`} />
-          {v.label && <text x={px(fx + v.x) + 6} y={py(fy + v.y) - 6} fontSize={11} fontWeight={700} fill={TONE[t]} stroke="#fff" strokeWidth={3} paintOrder="stroke">{v.label}</text>}</g>;
+          {v.label && <text x={px(fx + v.x) + 6} y={py(fy + v.y) - 6} fontSize={11} fontWeight={700} fill={TONE[t]} stroke="var(--viz-surface)" strokeWidth={3} paintOrder="stroke">{v.label}</text>}</g>;
       })}
     </svg>
   );

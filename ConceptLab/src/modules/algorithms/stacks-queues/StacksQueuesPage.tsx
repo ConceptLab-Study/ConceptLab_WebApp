@@ -109,7 +109,7 @@ export function StacksQueuesPage() {
             {st.failed && <p role="status" className="rounded-md border border-rose-200 bg-rose-50 px-3 py-1.5 text-sm text-rose-800">Underflow: the {run.id} is empty</p>}
           </div>
         ),
-        legend: <><Swatch className="border-teal-800 bg-teal-700">{run.id === 'stack' ? 'top' : 'front'}</Swatch><Swatch className="border-teal-200 bg-teal-50">other items</Swatch></>,
+        legend: <><Swatch className="border-brand-hover bg-brand-700">{run.id === 'stack' ? 'top' : 'front'}</Swatch><Swatch className="border-brand-200 bg-brand-50">other items</Swatch></>,
         counters: (<>
           <Stat label="Commands run">{st.count} of {run.trace.steps.length - 2}</Stat>
           <Stat label="Size">{st.items.length}</Stat>
@@ -134,7 +134,7 @@ export function StacksQueuesPage() {
             </div>
           </div>
         ),
-        legend: <><Swatch className="border-teal-800 bg-teal-700">token being handled</Swatch><Swatch className="border-teal-200 bg-teal-50">output</Swatch><Swatch className="border-slate-200 bg-slate-50">already read</Swatch></>,
+        legend: <><Swatch className="border-brand-hover bg-brand-700">token being handled</Swatch><Swatch className="border-brand-200 bg-brand-50">output</Swatch><Swatch className="border-slate-200 bg-slate-50">already read</Swatch></>,
         counters: (<>
           <Stat label="Token">{st.index === null ? '–' : `${st.index + 1} of ${st.tokens.length}`}</Stat>
           <Stat label="Stack size">{st.stack.length}</Stat>
@@ -157,7 +157,7 @@ export function StacksQueuesPage() {
             {st.status === 'error' && <p role="status" className="rounded-md border border-rose-200 bg-rose-50 px-3 py-1.5 text-sm text-rose-800">{r.error}</p>}
           </div>
         ),
-        legend: <><Swatch className="border-teal-800 bg-teal-700">token being handled</Swatch><Swatch className="border-slate-200 bg-slate-50">already read</Swatch></>,
+        legend: <><Swatch className="border-brand-hover bg-brand-700">token being handled</Swatch><Swatch className="border-slate-200 bg-slate-50">already read</Swatch></>,
         counters: (<>
           <Stat label="Token">{st.index === null ? '–' : `${st.index + 1} of ${st.tokens.length}`}</Stat>
           <Stat label="Stack depth">{st.stack.length}</Stat>

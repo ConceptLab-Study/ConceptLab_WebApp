@@ -12,8 +12,8 @@ interface Props {
 
 export const toneClass: Record<CellTone, string> = {
   default: 'border-slate-300 bg-slate-50 text-slate-900',
-  done: 'border-teal-200 bg-teal-50 text-slate-900',
-  active: 'border-teal-800 bg-teal-700 text-white',
+  done: 'border-brand-200 bg-brand-50 text-slate-900',
+  active: 'border-brand-hover bg-brand-700 text-white',
   bad: 'border-rose-200 bg-rose-100 text-rose-800',
   dim: 'border-slate-200 bg-slate-50 text-slate-600',
 };
@@ -36,7 +36,7 @@ export function ArrayStrip({ items, tones = {}, pointers = {}, label = 'Array', 
               {item === ' ' ? '␣' : item}
             </span>
             <span className="text-xs tabular-nums text-slate-500">{i}</span>
-            <span className="h-4 text-xs font-medium text-teal-800">{pointers[i] ?? ''}</span>
+            <span className="h-4 text-xs font-medium text-brand-text">{pointers[i] ?? ''}</span>
           </li>
         );
       })}

@@ -63,7 +63,7 @@ export function AddressTranslationPage() {
       answer: describeXlat(id, trace.result),
       visual: <TranslationTable state={st} label={id === 'segmentation' ? 'Segment table' : 'Page table'} />,
       legend: <>
-        <Swatch className="border-teal-800 bg-teal-300">translated</Swatch>
+        <Swatch className="border-brand-hover bg-brand-300">translated</Swatch>
         {id === 'tlb' && <Swatch className="border-green-700 bg-green-300">TLB hit</Swatch>}
         <Swatch className="border-rose-700 bg-rose-100">fault</Swatch>
       </>,

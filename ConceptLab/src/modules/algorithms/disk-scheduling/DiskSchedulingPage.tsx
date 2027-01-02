@@ -16,7 +16,7 @@ const EXAMPLES = [
 
 type Made = { trace: ReturnType<typeof traceDisk> } | { error: string };
 
-const selectClass = 'rounded-md border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900 focus:outline-none focus-visible:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-600';
+const selectClass = 'rounded-md border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900 focus:outline-none focus-visible:border-brand-600 focus-visible:ring-2 focus-visible:ring-brand-600';
 
 export function DiskSchedulingPage() {
   const [id, setId] = useState<DiskId>('fcfs');
@@ -60,7 +60,7 @@ export function DiskSchedulingPage() {
       legend: (
         <>
           <Swatch className="border-slate-600 bg-slate-600">starting position</Swatch>
-          <Swatch className="border-teal-800 bg-teal-700">request served</Swatch>
+          <Swatch className="border-brand-hover bg-brand-700">request served</Swatch>
           <Swatch className="border-rose-800 bg-slate-50">disk end or jump</Swatch>
           <Swatch className="border-amber-700 bg-amber-700">waiting request (ticks on the top axis)</Swatch>
         </>
@@ -107,7 +107,7 @@ export function DiskSchedulingPage() {
             )}
             {algo.usesJump && (
               <label className="flex items-center gap-2">
-                <input type="checkbox" checked={countJump} onChange={(e) => setCountJump(e.target.checked)} className="size-4 accent-teal-700" />
+                <input type="checkbox" checked={countJump} onChange={(e) => setCountJump(e.target.checked)} className="size-4 accent-brand-700" />
                 <span className="text-slate-700">Count the return jump in the total</span>
               </label>
             )}

@@ -31,9 +31,9 @@ function kmpRows(st: KmpState): { rows: AlignedRow[]; legend: React.ReactNode } 
   const cmpTone: CellTone = st.outcome === 'mismatch' ? 'bad' : 'active';
   const legend = (
     <>
-      <Swatch className="border-teal-800 bg-teal-700">characters being compared (matching)</Swatch>
+      <Swatch className="border-brand-hover bg-brand-700">characters being compared (matching)</Swatch>
       <Swatch className="border-rose-200 bg-rose-100">mismatch</Swatch>
-      <Swatch className="border-teal-200 bg-teal-50">already matched</Swatch>
+      <Swatch className="border-brand-200 bg-brand-50">already matched</Swatch>
     </>
   );
 
@@ -98,9 +98,9 @@ function rkRows(st: RkState): { rows: AlignedRow[]; legend: React.ReactNode } {
     rows,
     legend: (
       <>
-        <Swatch className="border-teal-800 bg-teal-700">window being checked, or a match</Swatch>
+        <Swatch className="border-brand-hover bg-brand-700">window being checked, or a match</Swatch>
         <Swatch className="border-rose-200 bg-rose-100">window rejected</Swatch>
-        <Swatch className="border-teal-200 bg-teal-50">earlier match</Swatch>
+        <Swatch className="border-brand-200 bg-brand-50">earlier match</Swatch>
       </>
     ),
   };

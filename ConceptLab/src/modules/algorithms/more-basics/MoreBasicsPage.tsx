@@ -73,8 +73,8 @@ export function MoreBasicsPage() {
         </div>
       ),
       legend: (<>
-        <Swatch className="border-teal-800 bg-teal-700">in use now</Swatch>
-        <Swatch className="border-teal-200 bg-teal-50">just finished</Swatch>
+        <Swatch className="border-brand-hover bg-brand-700">in use now</Swatch>
+        <Swatch className="border-brand-200 bg-brand-50">just finished</Swatch>
         <Swatch className="border-slate-200 bg-slate-50">free or ruled out</Swatch>
       </>),
       counters: (<>

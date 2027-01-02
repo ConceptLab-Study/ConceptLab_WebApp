@@ -1,3 +1,4 @@
+import { PageHeader } from '../../../app/components/PageHeader';
 import { useMemo, useState } from 'react';
 import { AlgorithmPicker, ErrorBox, ExampleButtons, Field } from '../../../components/algo-ui/AlgoLayout';
 import { VizPlot } from '../../../visualizers/charts/VizPlot';
@@ -46,10 +47,7 @@ export function MathPage<Id extends string>({ config }: { config: MathConfig<Id>
   const h2 = 'mt-4 border-b border-neutral-400 pb-0.5 text-lg font-semibold';
   return (
     <main className="mx-auto max-w-4xl space-y-5 px-4 py-6">
-      <header>
-        <h1 className="text-2xl font-semibold">{config.title}</h1>
-        <p className="mt-1 max-w-prose text-slate-700">{config.intro}</p>
-      </header>
+      <PageHeader title={config.title} intro={config.intro} />
       <AlgorithmPicker ids={config.ids} names={config.names} value={id} onChange={setId} summary={config.summaries[id]} />
       <section aria-label="Input" className="space-y-3">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -22,7 +22,7 @@ export function MemoryBlocks({ blocks, names, checking, candidate }: Props) {
   return (
     <ol aria-label="Memory blocks" className="space-y-2">
       {blocks.map((b, i) => {
-        const outline = i === checking ? 'ring-2 ring-slate-900' : i === candidate ? 'ring-2 ring-teal-600' : '';
+        const outline = i === checking ? 'ring-2 ring-slate-900' : i === candidate ? 'ring-2 ring-brand-600' : '';
         return (
           <li key={i} className="flex items-center gap-3" aria-label={`Block ${i + 1}: ${b.size} total, ${b.free} free`}>
             <span className="w-20 shrink-0 text-sm text-slate-700">Block {i + 1}</span>

@@ -50,7 +50,7 @@ function LevelTable({ rows }: { rows: readonly LevelRow[] }) {
   );
 }
 
-const check = 'h-4 w-4 accent-teal-700';
+const check = 'h-4 w-4 accent-brand-700';
 
 export function DivideConquerPage() {
   const [id, setId] = useState<DcId>('power');
@@ -129,10 +129,10 @@ export function DivideConquerPage() {
         <Swatch className="border-blue-300 bg-blue-100">current part</Swatch>
         <Swatch className="border-amber-600 bg-amber-300">strip point</Swatch>
         <Swatch className="border-red-700 bg-red-500">best pair so far</Swatch>
-        <Swatch className="border-teal-700 bg-teal-300">running now (tree)</Swatch>
+        <Swatch className="border-brand-700 bg-brand-300">running now (tree)</Swatch>
         <Swatch className="border-slate-500 bg-slate-200">finished (tree)</Swatch>
       </> : <>
-        <Swatch className="border-teal-700 bg-teal-300">running now</Swatch>
+        <Swatch className="border-brand-700 bg-brand-300">running now</Swatch>
         <Swatch className="border-amber-600 bg-amber-100">waiting for its calls</Swatch>
         <Swatch className="border-slate-500 bg-slate-200">finished (= answer)</Swatch>
       </>,

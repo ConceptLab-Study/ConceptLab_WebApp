@@ -25,7 +25,7 @@ export function QueueVisualizer({ items, removed = null, minSlots = 5, label = '
               <li
                 key={i}
                 className={`flex size-12 shrink-0 items-center justify-center rounded border font-mono text-lg transition-colors duration-150 motion-reduce:transition-none ${
-                  card.tone === 'bad' ? 'border-rose-200 bg-rose-100 text-rose-800' : isFront ? 'border-teal-800 bg-teal-700 text-white' : 'border-teal-200 bg-teal-50 text-slate-900'
+                  card.tone === 'bad' ? 'border-rose-200 bg-rose-100 text-rose-800' : isFront ? 'border-brand-hover bg-brand-700 text-white' : 'border-brand-200 bg-brand-50 text-slate-900'
                 }`}
               >
                 {card.label}
@@ -33,7 +33,7 @@ export function QueueVisualizer({ items, removed = null, minSlots = 5, label = '
             );
           })}
         </ol>
-        <div className="mt-1 flex gap-1 pl-1.5 text-xs font-medium text-teal-800" aria-hidden="true">
+        <div className="mt-1 flex gap-1 pl-1.5 text-xs font-medium text-brand-text" aria-hidden="true">
           {Array.from({ length: slots }, (_, i) => (
             <span key={i} className="w-12 shrink-0 text-center">{items.length > 0 && i === 0 ? 'front' : i === items.length - 1 ? 'rear' : ''}</span>
           ))}

@@ -108,8 +108,8 @@ export function ProgrammerCalculator() {
                 aria-pressed={on}
                 aria-label={`Bit ${index}`}
                 onClick={() => { setBits(toggleBit(bits, index, width)); setEditing(null); setError(null); }}
-                className={`min-h-8 rounded border py-1 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
-                  on ? 'border-teal-800 bg-teal-700 text-white' : 'border-slate-300 bg-slate-50 text-slate-600'
+                className={`min-h-8 rounded border py-1 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${
+                  on ? 'border-brand-hover bg-brand-700 text-white' : 'border-slate-300 bg-slate-50 text-slate-600'
                 }`}
               >
                 {on ? 1 : 0}
@@ -146,7 +146,7 @@ export function ProgrammerCalculator() {
               type="button"
               onClick={() => run(op, label, unary)}
               aria-label={op}
-              className="min-h-10 rounded-md border border-slate-300 bg-slate-100 px-2 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+              className="min-h-10 rounded-md border border-slate-300 bg-slate-100 px-2 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
             >
               {label}
             </button>
@@ -161,7 +161,7 @@ export function ProgrammerCalculator() {
             <button
               type="button"
               onClick={() => { setBits(last.bits); setLast(null); setEditing(null); }}
-              className="mt-2 rounded-md bg-teal-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-teal-600"
+              className="mt-2 rounded-md bg-brand-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-600"
             >
               Use as value
             </button>

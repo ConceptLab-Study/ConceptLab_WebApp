@@ -62,7 +62,7 @@ export function MemoryAllocationPage() {
           </ul>
         </div>
       ),
-      legend: <><Swatch className="border-slate-900 bg-slate-50">block being checked</Swatch><Swatch className="border-teal-600 bg-slate-50">best so far, or chosen</Swatch><Swatch className="border-slate-300 bg-slate-50">free space</Swatch></>,
+      legend: <><Swatch className="border-slate-900 bg-slate-50">block being checked</Swatch><Swatch className="border-brand-600 bg-slate-50">best so far, or chosen</Swatch><Swatch className="border-slate-300 bg-slate-50">free space</Swatch></>,
       counters: (<>
         <Stat label="Placing">{st.current === null ? '–' : `P${st.current + 1} (${st.procs[st.current]})`}</Stat>
         <Stat label="Looking at">{st.checking === null ? '–' : `block ${st.checking + 1}`}</Stat>

@@ -1,7 +1,8 @@
+import { PageHeader } from '../../../app/components/PageHeader';
 import { useMemo, useState } from 'react';
 import { autoY, buildPlot, keyPoints, meets, niceStep, round, sample, type Special, type View } from './solver';
 
-const COLORS = ['#0f766e', '#c2410c', '#4338ca', '#be123c'];
+const COLORS = ['var(--viz-primary)', 'var(--viz-amber)', 'var(--viz-violet)', 'var(--viz-bad-line)'];
 const NAMES = ['Blue-green', 'Orange', 'Indigo', 'Red'];
 const EXAMPLES: { name: string; f: string[] }[] = [
   { name: 'Parabola and a line', f: ['x^2 - 4', 'x + 2', '', ''] },
@@ -11,8 +12,8 @@ const EXAMPLES: { name: string; f: string[] }[] = [
   { name: 'Growth and decay', f: ['exp(x)', 'exp(-x)', 'log(x)', ''] },
 ];
 const W = 640, H = 420, PAD = 34;
-const field = 'w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-base text-slate-900 focus:outline-none focus-visible:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-600';
-const btn = 'rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
+const field = 'w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-base text-slate-900 focus:outline-none focus-visible:border-brand-600 focus-visible:ring-2 focus-visible:ring-brand-600';
+const btn = 'rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600';
 
 const fmt = (v: number) => (Math.abs(v) < 1e-9 ? '0' : String(round(v, 6)));
 
@@ -34,7 +35,7 @@ export function GraphingPage() {
     plots.forEach((p, i) => { if (p.fn) out.push({ color: COLORS[i], who: `f${i + 1}`, pts: keyPoints(p, view) }); });
     for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
       const m = meets(plots[i], plots[j], view);
-      if (m.length) out.push({ color: '#475569', who: `f${i + 1} and f${j + 1}`, pts: m });
+      if (m.length) out.push({ color: 'var(--viz-muted)', who: `f${i + 1} and f${j + 1}`, pts: m });
     }
     return out;
   }, [plots, view]);
@@ -59,11 +60,8 @@ export function GraphingPage() {
   const ticks = (a: number, b: number, s: number) => { const o: number[] = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9 && o.length < 60; v += s) o.push(round(v, 8)); return o; };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 px-4 py-6">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight">Function graphs</h1>
-        <p className="mt-1 max-w-prose text-slate-700">Type up to four formulas in x and see them drawn together. The page lists where each crosses the axes, its peaks and valleys, and where two curves meet.</p>
-      </header>
+    <main className="mx-auto max-w-4xl space-y-5 px-4 py-6">
+      <PageHeader title="Function graphs" intro={<>Type up to four formulas in x and see them drawn together. The page lists where each crosses the axes, its peaks and valleys, and where two curves meet.</>} />
 
       <section aria-label="Formulas" className="space-y-2">
         {texts.map((t, i) => (
@@ -89,18 +87,18 @@ export function GraphingPage() {
         <svg role="img" aria-label={active.length ? `Graph of ${active.map((p) => p.text).join(', ')}` : 'Empty graph'} viewBox={`0 0 ${W} ${H}`} className="w-full rounded-md border border-slate-300 bg-slate-50">
           <defs><clipPath id="plotclip"><rect x={PAD} y={PAD / 2} width={W - 2 * PAD} height={H - PAD - PAD / 2} /></clipPath></defs>
           {ticks(view.x0, view.x1, gx).map((v) => (
-            <g key={`x${v}`}><line x1={sx(v)} x2={sx(v)} y1={PAD / 2} y2={H - PAD} stroke="#cbd5e1" strokeWidth={v === 0 ? 0 : 0.6} /><text x={sx(v)} y={H - PAD + 14} textAnchor="middle" fontSize="11" fill="#475569">{fmt(v)}</text></g>
+            <g key={`x${v}`}><line x1={sx(v)} x2={sx(v)} y1={PAD / 2} y2={H - PAD} stroke="var(--viz-grid-2)" strokeWidth={v === 0 ? 0 : 0.6} /><text x={sx(v)} y={H - PAD + 14} textAnchor="middle" fontSize="11" fill="var(--viz-muted)">{fmt(v)}</text></g>
           ))}
           {ticks(view.y0, view.y1, gy).map((v) => (
-            <g key={`y${v}`}><line x1={PAD} x2={W - PAD} y1={sy(v)} y2={sy(v)} stroke="#cbd5e1" strokeWidth={v === 0 ? 0 : 0.6} /><text x={PAD - 4} y={sy(v) + 4} textAnchor="end" fontSize="11" fill="#475569">{fmt(v)}</text></g>
+            <g key={`y${v}`}><line x1={PAD} x2={W - PAD} y1={sy(v)} y2={sy(v)} stroke="var(--viz-grid-2)" strokeWidth={v === 0 ? 0 : 0.6} /><text x={PAD - 4} y={sy(v) + 4} textAnchor="end" fontSize="11" fill="var(--viz-muted)">{fmt(v)}</text></g>
           ))}
-          {view.y0 <= 0 && view.y1 >= 0 && <line x1={PAD} x2={W - PAD} y1={sy(0)} y2={sy(0)} stroke="#334155" strokeWidth="1.2" />}
-          {view.x0 <= 0 && view.x1 >= 0 && <line x1={sx(0)} x2={sx(0)} y1={PAD / 2} y2={H - PAD} stroke="#334155" strokeWidth="1.2" />}
+          {view.y0 <= 0 && view.y1 >= 0 && <line x1={PAD} x2={W - PAD} y1={sy(0)} y2={sy(0)} stroke="var(--viz-ink-2)" strokeWidth="1.2" />}
+          {view.x0 <= 0 && view.x1 >= 0 && <line x1={sx(0)} x2={sx(0)} y1={PAD / 2} y2={H - PAD} stroke="var(--viz-ink-2)" strokeWidth="1.2" />}
           <g clipPath="url(#plotclip)" fill="none">
             {plots.map((p, i) => p.fn && sample(p.fn, view).map((pc, k) => <path key={`${i}-${k}`} d={path(pc)} stroke={COLORS[i]} strokeWidth="2.2" />))}
             {showSlope && plots.map((p, i) => p.deriv && sample(p.deriv, view).map((pc, k) => <path key={`d${i}-${k}`} d={path(pc)} stroke={COLORS[i]} strokeWidth="1.6" strokeDasharray="5 4" opacity="0.8" />))}
-            {special.flatMap((s) => s.pts.map((p, k) => <circle key={`${s.who}${p.label}${k}`} cx={sx(p.x)} cy={sy(p.y)} r="3.8" fill="#f8fafc" stroke={s.color} strokeWidth="2" />))}
-            <line x1={sx(tx)} x2={sx(tx)} y1={PAD / 2} y2={H - PAD} stroke="#64748b" strokeDasharray="3 3" />
+            {special.flatMap((s) => s.pts.map((p, k) => <circle key={`${s.who}${p.label}${k}`} cx={sx(p.x)} cy={sy(p.y)} r="3.8" fill="var(--viz-idle)" stroke={s.color} strokeWidth="2" />))}
+            <line x1={sx(tx)} x2={sx(tx)} y1={PAD / 2} y2={H - PAD} stroke="var(--viz-axis)" strokeDasharray="3 3" />
             {active.map((p) => { const y = p.fn!.call(tx); return Number.isFinite(y) ? <circle key={p.text} cx={sx(tx)} cy={sy(y)} r="4.5" fill={COLORS[plots.indexOf(p)]} /> : null; })}
           </g>
         </svg>
@@ -152,6 +150,6 @@ export function GraphingPage() {
         )}
         <p className="text-xs text-slate-600">Points are found by searching the visible x range for sign changes, so a root outside the view, or a curve that only touches zero, can be missed. They are accurate to about four decimals.</p>
       </section>
-    </div>
+    </main>
   );
 }

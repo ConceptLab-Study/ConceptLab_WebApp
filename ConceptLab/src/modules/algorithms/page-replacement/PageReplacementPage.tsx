@@ -55,7 +55,7 @@ export function PageReplacementPage() {
           )}
         </div>
       ),
-      legend: <><Swatch className="border-rose-200 bg-rose-100">page fault (frame loaded)</Swatch><Swatch className="border-teal-200 bg-teal-50">hit (frame found)</Swatch><Swatch className="border-teal-800 bg-teal-700">reference being handled</Swatch></>,
+      legend: <><Swatch className="border-rose-200 bg-rose-100">page fault (frame loaded)</Swatch><Swatch className="border-brand-200 bg-brand-50">hit (frame found)</Swatch><Swatch className="border-brand-hover bg-brand-700">reference being handled</Swatch></>,
       counters: (<>
         <Stat label="Reference">{st.current === null ? `${handled} of ${n}` : `${st.current + 1} of ${n}`}</Stat>
         <Stat label="Frames">{st.frameCount}</Stat>

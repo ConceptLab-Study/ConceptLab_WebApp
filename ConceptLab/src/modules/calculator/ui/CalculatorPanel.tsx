@@ -34,8 +34,8 @@ export function CalculatorPanel() {
             aria-selected={active === t.id}
             aria-controls={`${base}-panel-${t.id}`}
             onClick={() => setActive(t.id)}
-            className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
-              active === t.id ? 'border-teal-700 text-teal-800' : 'border-transparent text-slate-600 hover:text-slate-900'
+            className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${
+              active === t.id ? 'border-brand-700 text-brand-text' : 'border-transparent text-slate-600 hover:text-slate-900'
             }`}
           >
             {t.label}
@@ -53,8 +53,9 @@ export function CalculatorPanel() {
 
 export function CalculatorPage() {
   return (
-    <main className="mx-auto max-w-xl p-4">
-      <h1 className="mb-4 text-2xl font-semibold text-slate-900">Calculator</h1>
+    <main className="mx-auto max-w-2xl p-4">
+      <p className="eyebrow">Tools</p>
+      <h1 className="mb-4 mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">Calculator</h1>
       <CalculatorPanel />
     </main>
   );

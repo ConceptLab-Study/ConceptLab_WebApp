@@ -4,7 +4,7 @@ import { Logo } from '../components/Logo';
 import { SITE } from '../siteInfo';
 
 const KEYS: [string, string][] = [['←  →', 'Previous and next step'], ['Space', 'Play or pause'], ['Esc', 'Close the calculator or the menu']];
-const PLANNED = ['Discrete mathematics', 'Digital logic design', 'AI and machine learning basics', 'Geometry'];
+const PLANNED = ['Computer networks', 'Computer architecture'];
 
 const h2 = 'text-xl font-semibold';
 
@@ -12,11 +12,12 @@ export function AboutPage() {
   const creators = [SITE.creator, SITE.creator2];
   return (
     <main className="mx-auto max-w-3xl space-y-10 px-4 py-10">
-      <header className="flex items-center gap-4">
-        <Logo size={48} />
+      <header className="flex items-center gap-4 border-b border-slate-200 pb-5">
+        <Logo size={56} />
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">About ConceptLab</h1>
-          <p className="text-slate-600">{SITE.description}</p>
+          <p className="eyebrow">Learn. Practice. Excel.</p>
+          <h1 className="mt-1 text-2xl font-bold sm:text-3xl">About ConceptLab</h1>
+          <p className="mt-1 text-slate-600">{SITE.description}</p>
         </div>
       </header>
 
@@ -24,7 +25,7 @@ export function AboutPage() {
         <h2 className={h2}>What it is</h2>
         <p className="text-slate-700">
           ConceptLab is a free study tool for computer science and maths students. Most sites give you the final answer. ConceptLab shows the
-          route: a picture of the data, the C++ line that is running, and a plain explanation of why it just happened, all moving together.
+          route: a picture of the data, the C++ line that is running (on the algorithm solvers), and a plain explanation of why it just happened, all moving together.
           It has {ALGORITHM_PAGES.length} solver pages in {GROUPS.length} subjects, plus a calculator.
         </p>
       </section>
@@ -53,7 +54,7 @@ export function AboutPage() {
         <h2 className={h2}>How the answers are kept correct</h2>
         <ul className="list-disc space-y-1 pl-5 text-slate-700">
           <li>Each solver is tested against independent calculations on random inputs.</li>
-          <li>The C++ shown beside each step is real code. For most solvers it was compiled and compared with the page on thousands of random cases.</li>
+          <li>The C++ shown with each step is real code. For most solvers it was compiled and compared with the page on thousands of random cases.</li>
           <li>When something is simplified or left out, it is written down in the project notes rather than hidden.</li>
         </ul>
       </section>
@@ -61,8 +62,12 @@ export function AboutPage() {
       <section aria-label="Privacy" className="space-y-3">
         <h2 className={h2}>Privacy</h2>
         <p className="text-slate-700">
-          Everything runs in your browser. There are no accounts, no sign-in and no server that receives your input. The only thing saved is your
-          light or dark theme choice, in your own browser.
+          Everything runs in your browser: there are no accounts and no sign-in. A few things are remembered in this browser only: your theme
+          and code language, saved pages, calculator history and settings, when you last sent a report, and your API key if you use the optional AI tool.
+        </p>
+        <p className="text-slate-700">
+          Something leaves your browser in two cases, both only when you choose it. A problem report sends your answers, the page link and your
+          device type through an email service (or opens them in Gmail). The optional AI button on "Your own algorithm" sends the code you give it to Anthropic with your key.
         </p>
       </section>
 
@@ -91,7 +96,7 @@ export function AboutPage() {
                       k === 'email' ? (
                         <span key={k} className="flex flex-wrap items-center gap-x-2">
                           <a
-                            className="font-medium text-teal-800 underline underline-offset-2"
+                            className="font-medium text-brand-text underline underline-offset-2"
                             href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(v)}`}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -101,7 +106,7 @@ export function AboutPage() {
                           <span className="text-slate-700">{v}</span>
                         </span>
                       ) : (
-                        <a key={k} className="font-medium text-teal-800 underline underline-offset-2" href={v}>
+                        <a key={k} className="font-medium text-brand-text underline underline-offset-2" href={v}>
                           {k === 'github' ? 'GitHub' : 'LinkedIn'}
                         </a>
                       )
@@ -119,7 +124,7 @@ export function AboutPage() {
         </p>
       </section>
 
-      <p><Link to="/" className="font-medium text-teal-800 underline underline-offset-2">Back to the home page</Link></p>
+      <p><Link to="/" className="font-medium text-brand-text underline underline-offset-2">Back to the home page</Link></p>
     </main>
   );
 }

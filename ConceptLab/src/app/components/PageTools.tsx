@@ -3,8 +3,10 @@ import { useLocation } from 'react-router-dom';
 import { BOOKMARKS_EVENT, readBookmarks, toggleBookmark } from '../bookmarks';
 import { captureState, encodeState } from '../shareState';
 import { metaFor } from '../pageMeta';
+import { Icon } from '../../components/ui/Icon';
 
-const btn = 'whitespace-nowrap rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-700 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
+const btn = 'whitespace-nowrap rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-700 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600';
+const tool = 'inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600';
 
 /** The Save (bookmark) and Share buttons in the header. They only show on real pages. */
 export function PageTools() {
@@ -61,13 +63,14 @@ export function PageTools() {
         aria-pressed={saved}
         aria-label={saved ? 'Remove this page from saved' : 'Save this page'}
         onClick={() => setSaved(toggleBookmark(pathname))}
-        className={btn}
+        title={saved ? 'Saved' : 'Save this page'}
+        className={tool}
       >
-        {saved ? '★' : '☆'}<span className="ml-1 hidden md:inline">{saved ? 'Saved' : 'Save'}</span>
+        <Icon name={saved ? 'bookmarkFilled' : 'bookmark'} />
       </button>
       <div ref={box} className="relative">
-        <button type="button" aria-expanded={open} aria-label="Share or export" onClick={openShare} className={btn}>
-          🔗<span className="ml-1 hidden md:inline">Share</span>
+        <button type="button" aria-expanded={open} aria-label="Share or export" onClick={openShare} title="Share or export" className={tool}>
+          <Icon name="share" />
         </button>
         {open && (
           <div role="group" aria-label="Share or export" data-no-share className="absolute right-0 top-full z-40 mt-2 w-[min(22rem,calc(100vw-1rem))] space-y-3 rounded-md border border-slate-300 bg-slate-50 p-3 text-sm shadow-lg">
@@ -84,7 +87,7 @@ export function PageTools() {
               <button type="button" onClick={() => { setOpen(false); window.setTimeout(() => window.print(), 50); }} className={btn}>Print or save as PDF</button>
               <p className="mt-1 text-xs text-slate-600">Prints the page as it is now: the picture, the step and the code. Choose "Save as PDF" in the print window.</p>
             </div>
-            {note && <p role="status" className="text-xs text-teal-800">{note}</p>}
+            {note && <p role="status" className="text-xs text-brand-text">{note}</p>}
           </div>
         )}
       </div>

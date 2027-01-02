@@ -135,7 +135,7 @@ export function DpPage() {
         <DpGrid rowLabels={st.rowLabels} colLabels={st.colLabels} grid={st.grid} cell={st.cell} deps={st.deps} path={st.path} rowHead={ROW_HEAD[id]} />
       </>),
       legend: <>
-        <Swatch className="border-teal-800 bg-teal-300">cell being filled</Swatch>
+        <Swatch className="border-brand-hover bg-brand-300">cell being filled</Swatch>
         <Swatch className="border-amber-600 bg-amber-200">cells it is built from</Swatch>
         <Swatch className="border-green-700 bg-green-200">traceback path</Swatch>
         <Swatch className="border-slate-300 bg-slate-100">filled</Swatch>

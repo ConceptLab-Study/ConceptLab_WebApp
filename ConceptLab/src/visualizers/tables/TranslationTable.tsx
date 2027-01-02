@@ -1,10 +1,10 @@
 import type { XlatState } from '../../modules/algorithms/address-translation/solver';
 
 const KINDS = {
-  ok: { background: '#5eead4', color: '#0f172a', borderColor: '#0f766e' },
-  hit: { background: '#86efac', color: '#0f172a', borderColor: '#15803d' },
-  fault: { background: '#fecdd3', color: '#7f1d1d', borderColor: '#e11d48' },
-  idle: { background: '#f1f5f9', color: '#0f172a', borderColor: '#cbd5e1' },
+  ok: { background: 'var(--viz-active)', color: 'var(--viz-ink)', borderColor: 'var(--viz-primary)' },
+  hit: { background: 'var(--viz-good)', color: 'var(--viz-ink)', borderColor: 'var(--viz-good-line)' },
+  fault: { background: 'var(--viz-bad)', color: 'var(--viz-bad-ink)', borderColor: 'var(--viz-bad-line)' },
+  idle: { background: 'var(--viz-idle-2)', color: 'var(--viz-ink)', borderColor: 'var(--viz-grid-2)' },
 } as const;
 const th = 'px-3 py-1 text-center text-xs font-medium text-slate-700';
 

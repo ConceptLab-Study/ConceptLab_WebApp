@@ -3,18 +3,20 @@ import type { useExecution } from '../../engine/execution';
 import { CodeViewer } from '../code-viewer/CodeViewer';
 import { PlaybackControls } from '../playback/PlaybackControls';
 import { StepExplanation } from '../step-explanation/StepExplanation';
+import { useFocusableScroll } from './useFocusableScroll';
+import { PageHeader } from '../../app/components/PageHeader';
 
 export type Exec = ReturnType<typeof useExecution>;
 
 export const fieldClass =
-  'w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-lg text-slate-900 focus:outline-none focus-visible:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-600';
+  'w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-lg text-slate-900 focus:outline-none focus-visible:border-brand-600 focus-visible:ring-2 focus-visible:ring-brand-600';
 
 export const smallButton =
-  'rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
+  'rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600';
 
 /** A label and a value, used for the live counters under a visual. */
-export const Stat = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="flex gap-2"><dt className="text-slate-600">{label}</dt><dd className="font-mono tabular-nums">{children}</dd></div>
+export const Stat = ({ label, children, valueClass = 'font-mono' }: { label: string; children: ReactNode; valueClass?: string }) => (
+  <div className="flex gap-2"><dt className="text-slate-600">{label}</dt><dd className={`tabular-nums ${valueClass}`}>{children}</dd></div>
 );
 
 /** A legend entry: a small coloured square and a word. */
@@ -31,10 +33,12 @@ interface PickerProps<T extends string> {
   value: T;
   onChange: (id: T) => void;
   summary: string;
+  /** Extra settings for the chosen algorithm, shown under the summary. */
+  children?: ReactNode;
 }
 
 /** The row of algorithm buttons plus a one-line description of the chosen one. */
-export function AlgorithmPicker<T extends string>({ ids, names, value, onChange, summary }: PickerProps<T>) {
+export function AlgorithmPicker<T extends string>({ ids, names, value, onChange, summary, children }: PickerProps<T>) {
   return (
     <section aria-label="Algorithm" className="space-y-2">
       <div role="group" aria-label="Choose an algorithm" className="flex flex-wrap gap-2">
@@ -44,8 +48,8 @@ export function AlgorithmPicker<T extends string>({ ids, names, value, onChange,
             type="button"
             aria-pressed={id === value}
             onClick={() => onChange(id)}
-            className={`min-h-10 rounded-md border px-3 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
-              id === value ? 'border-teal-800 bg-teal-700 text-white' : 'border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200'
+            className={`min-h-10 rounded-md border px-3 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${
+              id === value ? 'border-brand-hover bg-brand-700 text-white' : 'border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200'
             }`}
           >
             {names[id]}
@@ -53,6 +57,7 @@ export function AlgorithmPicker<T extends string>({ ids, names, value, onChange,
         ))}
       </div>
       <p className="max-w-prose text-sm text-slate-700">{summary}</p>
+      {children}
     </section>
   );
 }
@@ -123,9 +128,14 @@ export function Field({ label, hint, value, onChange, maxLength, placeholder, in
 
 export interface RunView {
   answer: string;
+  /** 'bad' when the answer is a failure such as "not found". The words must say so too. */
+  answerTone?: 'bad';
+  /** A second line under the answer. */
+  answerNote?: ReactNode;
   /** The picture of the algorithm. It gets the full page width. */
   visual: ReactNode;
   legend?: ReactNode;
+  /** Live values, as <Stat> entries. */
   counters: ReactNode;
   code: readonly string[];
   line?: number;
@@ -133,8 +143,8 @@ export interface RunView {
   explanation: string;
   exec: Exec;
   total: number;
-  /** Heading and text of the closing "Complexity" section. */
-  complexity: string;
+  /** Text of the closing "Complexity" section. */
+  complexity: ReactNode;
 }
 
 interface LayoutProps {
@@ -147,40 +157,58 @@ interface LayoutProps {
   run: RunView | null;
 }
 
+/** One numbered part of a solver page, so the reader always knows where they are in it. */
+function Part({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+  return (
+    <div className="space-y-4">
+      <h2 className="eyebrow flex items-center gap-2 border-b border-slate-200 pb-2">
+        <span aria-hidden="true" className="inline-flex size-5 items-center justify-center rounded bg-brand-700 text-[0.7rem] text-white">{n}</span>
+        {title}
+      </h2>
+      {children}
+    </div>
+  );
+}
+
 /**
- * The page skeleton shared by the newer algorithm pages: heading, algorithm buttons, quick reference,
- * inputs, then (once the input is valid) the answer, the visual, counters, C++ code, explanation,
- * playback and complexity. Pages only decide what goes in each slot.
+ * The page skeleton shared by the solver pages, read from top to bottom in one column:
+ * heading, 1 set up (algorithm and input), 2 watch (answer, picture, what just happened, live values),
+ * 3 code, then the method notes and complexity. The playback bar stays at the bottom of the window.
+ * Pages only decide what goes in each slot.
  */
 export function AlgoLayout({ title, intro, picker, reference, inputs, error, run }: LayoutProps) {
+  const visualRef = useFocusableScroll<HTMLElement>();
   return (
-    <main className="mx-auto max-w-5xl space-y-6 p-4">
-      <header>
-        <h1 className="text-2xl font-semibold">{title}</h1>
-        <p className="mt-1 max-w-prose text-slate-700">{intro}</p>
-      </header>
-      {picker}
-      {reference}
-      <section aria-label="Input" className="space-y-3">{inputs}</section>
-      {error}
+    <main className="mx-auto max-w-4xl space-y-8 px-4 py-6">
+      <PageHeader title={title} intro={intro} />
+
+      <Part n={1} title="Set up">
+        {picker}
+        <section aria-label="Input" className="space-y-3">{inputs}</section>
+        {error}
+      </Part>
+
       {run && (
         <>
-          <section aria-label="Answer" className="rounded-md border border-teal-200 bg-teal-50 px-4 py-3">
-            <p className="text-sm text-slate-600">Answer</p>
-            <p className="text-lg font-semibold">{run.answer}</p>
-          </section>
+          <Part n={2} title="Watch it run">
+            <section aria-label="Answer" className={`rounded-md border-l-4 px-4 py-3 ${run.answerTone === 'bad' ? 'border-rose-600 bg-rose-50' : 'border-brand-600 bg-brand-50'}`}>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">Answer</p>
+              <p className="text-lg font-semibold">{run.answer}</p>
+              {run.answerNote}
+            </section>
 
-          <section aria-label="Visual" className="space-y-2">
-            {run.visual}
-            {run.legend && <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-700">{run.legend}</p>}
-          </section>
+            <section ref={visualRef} aria-label="Visual" className="card space-y-3 p-4">
+              {run.visual}
+              {run.legend && <p className="flex flex-wrap gap-x-4 gap-y-1 border-t border-slate-200 pt-3 text-xs text-slate-700">{run.legend}</p>}
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-1 border-t border-slate-200 pt-3 text-sm empty:hidden sm:grid-cols-3">{run.counters}</dl>
+            </section>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-            <dl className="content-start grid grid-cols-2 gap-x-6 gap-y-1 text-sm">{run.counters}</dl>
+            <StepExplanation action={run.action} explanation={run.explanation} />
+          </Part>
+
+          <Part n={3} title="Code">
             <CodeViewer lines={run.code} activeLine={run.line} />
-          </div>
-
-          <StepExplanation action={run.action} explanation={run.explanation} />
+          </Part>
 
           <PlaybackControls
             index={run.exec.index}
@@ -195,12 +223,19 @@ export function AlgoLayout({ title, intro, picker, reference, inputs, error, run
             onJump={run.exec.jump}
             onSpeed={run.exec.setSpeed}
           />
-
-          <section aria-label="Complexity" className="text-sm text-slate-700">
-            <h2 className="font-semibold text-slate-900">Complexity</h2>
-            <p className="mt-1">{run.complexity}</p>
-          </section>
         </>
+      )}
+
+      {(reference || run) && (
+        <Part n={run ? 4 : 2} title="Method notes">
+          {reference}
+          {run && (
+            <section aria-label="Complexity" className="text-sm text-slate-700">
+              <h3 className="font-semibold text-slate-900">Complexity</h3>
+              <p className="mt-1">{run.complexity}</p>
+            </section>
+          )}
+        </Part>
       )}
     </main>
   );

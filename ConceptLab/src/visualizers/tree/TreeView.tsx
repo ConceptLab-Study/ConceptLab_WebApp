@@ -21,14 +21,14 @@ const DY = 62;
 const PAD = 30;
 
 const FILL: Record<TreeViewTone, { fill: string; stroke: string; dash?: string }> = {
-  idle: { fill: '#f8fafc', stroke: '#94a3b8' },
-  visited: { fill: '#ccfbf1', stroke: '#0f766e' },
-  found: { fill: '#fef3c7', stroke: '#b45309' },
-  new: { fill: '#e0f2fe', stroke: '#0369a1' },
-  removed: { fill: '#ffe4e6', stroke: '#be123c', dash: '4 3' },
-  unbalanced: { fill: '#ffedd5', stroke: '#c2410c' },
-  red: { fill: '#fecaca', stroke: '#b91c1c' },
-  black: { fill: '#1e293b', stroke: '#0f172a' },
+  idle: { fill: 'var(--viz-idle)', stroke: 'var(--viz-idle-line)' },
+  visited: { fill: 'var(--viz-done)', stroke: 'var(--viz-primary)' },
+  found: { fill: 'var(--viz-warn)', stroke: 'var(--viz-amber)' },
+  new: { fill: 'var(--viz-info)', stroke: 'var(--viz-info-line)' },
+  removed: { fill: 'var(--viz-bad)', stroke: 'var(--viz-bad-line)', dash: '4 3' },
+  unbalanced: { fill: 'var(--viz-warn)', stroke: 'var(--viz-amber)' },
+  red: { fill: 'var(--viz-bad)', stroke: 'var(--viz-bad-line)' },
+  black: { fill: 'var(--viz-black)', stroke: 'var(--viz-ink)' },
 };
 
 /** A binary tree: each node sits at its in-order position across and its depth down. It draws only what it is given. */
@@ -68,10 +68,10 @@ export function TreeView({ values, left, right, h, root, tone, current, showHeig
           const bal = height(left[t]) - height(right[t]);
           return (
             <g key={t} data-testid="tree-node" data-tone={tn} data-value={values[t]} data-current={current === t ? 'true' : undefined}>
-              <circle cx={p.x} cy={p.y} r={R} fill={st.fill} stroke={current === t ? '#0f766e' : st.stroke} strokeWidth={current === t ? 4 : 2} strokeDasharray={st.dash} />
-              <text x={p.x} y={p.y + 5} fontSize="14" fontWeight="600" textAnchor="middle" fill={tn === 'black' ? '#ffffff' : '#0f172a'}>{labels?.[t] ?? values[t]}</text>
+              <circle cx={p.x} cy={p.y} r={R} fill={st.fill} stroke={current === t ? 'var(--viz-primary)' : st.stroke} strokeWidth={current === t ? 4 : 2} strokeDasharray={st.dash} />
+              <text x={p.x} y={p.y + 5} fontSize="14" fontWeight="600" textAnchor="middle" fill={tn === 'black' ? '#ffffff' : 'var(--viz-ink)'}>{labels?.[t] ?? values[t]}</text>
               {showHeights && (
-                <text x={p.x} y={p.y + R + 14} fontSize="10" textAnchor="middle" fill={Math.abs(bal) > 1 ? '#c2410c' : 'currentColor'} fontWeight={Math.abs(bal) > 1 ? 700 : 400}>
+                <text x={p.x} y={p.y + R + 14} fontSize="10" textAnchor="middle" fill={Math.abs(bal) > 1 ? 'var(--viz-amber)' : 'currentColor'} fontWeight={Math.abs(bal) > 1 ? 700 : 400}>
                   {`h${h[t]} b${bal > 0 ? '+' : ''}${bal}`}
                 </text>
               )}

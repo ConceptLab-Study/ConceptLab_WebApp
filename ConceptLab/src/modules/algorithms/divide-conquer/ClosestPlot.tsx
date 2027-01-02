@@ -57,16 +57,16 @@ export function ClosestPlotView({ plot, zoomPart, magnifier, magZoom, onMagZoom,
 
   const scene = (key: string) => (
     <g key={key}>
-      <rect x={sx(plot.lo)} y={MT} width={Math.max(2, sx(plot.hi) - sx(plot.lo))} height={H - MT - MB} fill="#cfe0fb" opacity={0.6} />
+      <rect x={sx(plot.lo)} y={MT} width={Math.max(2, sx(plot.hi) - sx(plot.lo))} height={H - MT - MB} fill="var(--viz-done)" opacity={0.6} />
       {plot.midX !== null && plot.stripHalf !== null && (
-        <rect x={sx(plot.midX - plot.stripHalf)} y={MT} width={sx(plot.midX + plot.stripHalf) - sx(plot.midX - plot.stripHalf)} height={H - MT - MB} fill="#ffe2b8" opacity={0.8} />
+        <rect x={sx(plot.midX - plot.stripHalf)} y={MT} width={sx(plot.midX + plot.stripHalf) - sx(plot.midX - plot.stripHalf)} height={H - MT - MB} fill="var(--viz-warn)" opacity={0.8} />
       )}
-      {plot.midX !== null && <line x1={sx(plot.midX)} x2={sx(plot.midX)} y1={MT} y2={H - MB} stroke="#2b5fb4" strokeWidth={1.6} strokeDasharray="6 4" />}
-      {plot.pts.map((p, i) => <circle key={i} cx={sx(p[0])} cy={sy(p[1])} r={r} fill="#3d4a63" stroke="#fff" strokeWidth={0.6} />)}
-      {plot.strip.map((p, i) => <circle key={`s${i}`} cx={sx(p[0])} cy={sy(p[1])} r={r + 2.5} fill="#f59f00" stroke="#000" strokeWidth={0.8} />)}
+      {plot.midX !== null && <line x1={sx(plot.midX)} x2={sx(plot.midX)} y1={MT} y2={H - MB} stroke="var(--viz-primary)" strokeWidth={1.6} strokeDasharray="6 4" />}
+      {plot.pts.map((p, i) => <circle key={i} cx={sx(p[0])} cy={sy(p[1])} r={r} fill="var(--viz-ink-2)" stroke="var(--viz-surface)" strokeWidth={0.6} />)}
+      {plot.strip.map((p, i) => <circle key={`s${i}`} cx={sx(p[0])} cy={sy(p[1])} r={r + 2.5} fill="var(--viz-warn-line)" stroke="#000" strokeWidth={0.8} />)}
       {plot.pair && (<>
-        <line x1={sx(plot.pair[0][0])} y1={sy(plot.pair[0][1])} x2={sx(plot.pair[1][0])} y2={sy(plot.pair[1][1])} stroke="#d62828" strokeWidth={2.6} />
-        {plot.pair.map((p, i) => <circle key={`p${i}`} cx={sx(p[0])} cy={sy(p[1])} r={r + 1.5} fill="#d62828" stroke="#000" strokeWidth={1.1} />)}
+        <line x1={sx(plot.pair[0][0])} y1={sy(plot.pair[0][1])} x2={sx(plot.pair[1][0])} y2={sy(plot.pair[1][1])} stroke="var(--viz-bad-line)" strokeWidth={2.6} />
+        {plot.pair.map((p, i) => <circle key={`p${i}`} cx={sx(p[0])} cy={sy(p[1])} r={r + 1.5} fill="var(--viz-bad-line)" stroke="#000" strokeWidth={1.1} />)}
       </>)}
     </g>
   );
@@ -78,7 +78,7 @@ export function ClosestPlotView({ plot, zoomPart, magnifier, magZoom, onMagZoom,
         role="img"
         aria-label={`Points plot. ${plot.pts.length} points${plot.pair ? ', best pair in red' : ''}${plot.strip.length ? `, ${plot.strip.length} strip points in orange` : ''}`}
         viewBox={`0 0 ${W} ${H}`}
-        className="w-full rounded-md border border-slate-300 bg-white"
+        className="w-full rounded-md border border-slate-300 bg-card"
         style={{ touchAction: magnifier ? 'none' : 'auto', cursor: magnifier ? 'none' : 'default' }}
         onPointerMove={(e) => { if (magnifier) setLens(toView(e)); }}
         onPointerDown={(e) => { if (magnifier) setLens(toView(e)); }}
@@ -88,20 +88,20 @@ export function ClosestPlotView({ plot, zoomPart, magnifier, magZoom, onMagZoom,
           <clipPath id="cp-area"><rect x={ML} y={MT} width={W - ML - MR} height={H - MT - MB} /></clipPath>
           {lens && <clipPath id="cp-lens"><circle cx={lens.x} cy={lens.y} r={LENS_R} /></clipPath>}
         </defs>
-        <rect x={ML} y={MT} width={W - ML - MR} height={H - MT - MB} fill="#f8fafc" stroke="#94a3b8" />
-        {ticks(v.x0, v.x1).map((t, i) => <text key={`x${i}`} x={sx(t)} y={H - MB + 16} fontSize={11} textAnchor="middle" fill="#334155">{tick(t, v.x1 - v.x0)}</text>)}
-        {ticks(v.y0, v.y1).map((t, i) => <text key={`y${i}`} x={ML - 6} y={sy(t) + 4} fontSize={11} textAnchor="end" fill="#334155">{tick(t, v.y1 - v.y0)}</text>)}
+        <rect x={ML} y={MT} width={W - ML - MR} height={H - MT - MB} fill="var(--viz-idle)" stroke="var(--viz-idle-line)" />
+        {ticks(v.x0, v.x1).map((t, i) => <text key={`x${i}`} x={sx(t)} y={H - MB + 16} fontSize={11} textAnchor="middle" fill="var(--viz-ink-2)">{tick(t, v.x1 - v.x0)}</text>)}
+        {ticks(v.y0, v.y1).map((t, i) => <text key={`y${i}`} x={ML - 6} y={sy(t) + 4} fontSize={11} textAnchor="end" fill="var(--viz-ink-2)">{tick(t, v.y1 - v.y0)}</text>)}
         <g clipPath="url(#cp-area)">{scene('main')}</g>
         {lens && (
           <g>
             <g clipPath="url(#cp-lens)">
-              <rect x={lens.x - LENS_R} y={lens.y - LENS_R} width={LENS_R * 2} height={LENS_R * 2} fill="#ffffff" />
+              <rect x={lens.x - LENS_R} y={lens.y - LENS_R} width={LENS_R * 2} height={LENS_R * 2} fill="var(--viz-surface)" />
               <g transform={`translate(${lens.x} ${lens.y}) scale(${magZoom}) translate(${-lens.x} ${-lens.y})`}>
                 <g clipPath="url(#cp-area)" strokeWidth={1}>{scene('lens')}</g>
               </g>
             </g>
-            <circle cx={lens.x} cy={lens.y} r={LENS_R} fill="none" stroke="#d62828" strokeWidth={3} />
-            <text x={lens.x} y={lens.y - LENS_R + 16} fontSize={13} fontWeight="bold" textAnchor="middle" fill="#d62828">{magZoom.toFixed(0)}x</text>
+            <circle cx={lens.x} cy={lens.y} r={LENS_R} fill="none" stroke="var(--viz-bad-line)" strokeWidth={3} />
+            <text x={lens.x} y={lens.y - LENS_R + 16} fontSize={13} fontWeight="bold" textAnchor="middle" fill="var(--viz-bad-line)">{magZoom.toFixed(0)}x</text>
           </g>
         )}
       </svg>
@@ -121,12 +121,12 @@ function PairInset({ plot }: { plot: Plot }) {
   const my = (y: number) => S - ((y - (cy - rad)) / (2 * rad)) * S;
   return (
     <figure className="inline-block">
-      <svg role="img" aria-label="Zoom on the closest pair" viewBox={`0 0 ${S} ${S}`} width={S} height={S} className="rounded-md border-2 border-red-600 bg-white">
+      <svg role="img" aria-label="Zoom on the closest pair" viewBox={`0 0 ${S} ${S}`} width={S} height={S} className="rounded-md border-2 border-red-600 bg-card">
         <defs><clipPath id="cp-inset"><rect width={S} height={S} /></clipPath></defs>
         <g clipPath="url(#cp-inset)">
-          {plot.pts.map((a, i) => <circle key={i} cx={mx(a[0])} cy={my(a[1])} r={5} fill="#3d4a63" stroke="#fff" strokeWidth={0.6} />)}
-          <line x1={mx(p[0])} y1={my(p[1])} x2={mx(q[0])} y2={my(q[1])} stroke="#d62828" strokeWidth={2.4} />
-          {[p, q].map((a, i) => <circle key={`r${i}`} cx={mx(a[0])} cy={my(a[1])} r={7} fill="#d62828" stroke="#000" strokeWidth={1.1} />)}
+          {plot.pts.map((a, i) => <circle key={i} cx={mx(a[0])} cy={my(a[1])} r={5} fill="var(--viz-ink-2)" stroke="var(--viz-surface)" strokeWidth={0.6} />)}
+          <line x1={mx(p[0])} y1={my(p[1])} x2={mx(q[0])} y2={my(q[1])} stroke="var(--viz-bad-line)" strokeWidth={2.4} />
+          {[p, q].map((a, i) => <circle key={`r${i}`} cx={mx(a[0])} cy={my(a[1])} r={7} fill="var(--viz-bad-line)" stroke="#000" strokeWidth={1.1} />)}
         </g>
       </svg>
       <figcaption className="mt-1 text-xs text-slate-600">Zoom on the closest pair, distance {fmt(d)}</figcaption>

@@ -49,7 +49,7 @@ export function DiscretePage({ title, intro, methods, emptyText = 'Empty' }: Pro
               <table className="w-full min-w-max border-collapse text-sm">
                 <caption className="pb-1 text-left text-sm font-medium text-slate-700">{st.table.title}</caption>
                 <thead><tr>{st.table.head.map((h, k) => <th key={`${h}-${k}`} scope="col" className="border border-slate-200 bg-slate-100 px-2 py-1 text-left font-medium text-slate-700">{h}</th>)}</tr></thead>
-                <tbody>{st.table.rows.map((row, i) => <tr key={i} aria-current={st.table!.hot.includes(i) ? 'true' : undefined} className={st.table!.hot.includes(i) ? 'bg-teal-50 font-medium' : ''}>{row.map((c, k) => <td key={k} className="border border-slate-200 px-2 py-1 font-mono">{c}</td>)}</tr>)}</tbody>
+                <tbody>{st.table.rows.map((row, i) => <tr key={i} aria-current={st.table!.hot.includes(i) ? 'true' : undefined} className={st.table!.hot.includes(i) ? 'bg-brand-50 font-medium' : ''}>{row.map((c, k) => <td key={k} className="border border-slate-200 px-2 py-1 font-mono">{c}</td>)}</tr>)}</tbody>
               </table>
             </div>
           )}
@@ -82,7 +82,7 @@ export function DiscretePage({ title, intro, methods, emptyText = 'Empty' }: Pro
           </div>
           <ExampleButtons labels={m.examples.map((e) => e.label)} onPick={(i) => setInputs({ ...inputs, [m.id]: [...m.examples[i].values] })} />
           {ok && (
-            <button type="button" onClick={() => saveText(`${m.id}-steps.txt`, traceToText(m, cur, ok))} className="mt-1 rounded-md border border-slate-300 bg-card px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+            <button type="button" onClick={() => saveText(`${m.id}-steps.txt`, traceToText(m, cur, ok))} className="mt-1 rounded-md border border-slate-300 bg-card px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
               Save the steps as a text file
             </button>
           )}
@@ -94,8 +94,8 @@ export function DiscretePage({ title, intro, methods, emptyText = 'Empty' }: Pro
   );
 }
 
-const TONE_STROKE: Record<string, string> = { default: 'stroke-slate-500', done: 'stroke-teal-600', active: 'stroke-amber-500', bad: 'stroke-rose-500', dim: 'stroke-slate-300' };
-const TONE_FILL: Record<string, string> = { default: 'fill-slate-500', done: 'fill-teal-600', active: 'fill-amber-500', bad: 'fill-rose-500', dim: 'fill-slate-300' };
+const TONE_STROKE: Record<string, string> = { default: 'stroke-slate-500', done: 'stroke-brand-600', active: 'stroke-amber-500', bad: 'stroke-rose-500', dim: 'stroke-slate-300' };
+const TONE_FILL: Record<string, string> = { default: 'fill-slate-500', done: 'fill-brand-600', active: 'fill-amber-500', bad: 'fill-rose-500', dim: 'fill-slate-300' };
 
 function PlotView({ plot }: { plot: Plot }) {
   const rad = (s: Plot['shapes'][number]) => (s.kind === 'circle' ? Math.hypot(s.pts[1][0] - s.pts[0][0], s.pts[1][1] - s.pts[0][1]) : 0);

@@ -20,7 +20,7 @@ export function metaFor(pathname: string): Meta | null {
   const lesson = path.startsWith('/learn/') ? lessonMeta(path.slice(7)) : null;
   if (lesson) return { title: lesson.title, description: `${lesson.summary}. Lesson with the rules, a worked example and a question to try.` };
   const page = ALGORITHM_PAGES.find((p) => p.path === path);
-  return page ? { title: page.title, description: `${page.blurb}. Step by step, with the code beside every step.` } : null;
+  return page ? { title: page.title, description: `${page.blurb}. Worked step by step.` } : null;
 }
 
 export function documentTitle(meta: Meta | null, pathname: string): string {

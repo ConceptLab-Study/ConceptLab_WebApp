@@ -15,11 +15,11 @@ export function HashTable({ slots, chains, current, probes, mark = null, label =
   const chaining = chains.length > 0;
   const n = chaining ? chains.length : slots.length;
   const fill = (i: number) => {
-    if (i === current) return { background: '#5eead4', borderColor: '#0f766e', borderWidth: 2 };
-    if (probes.includes(i)) return { background: '#fde68a', borderColor: '#d97706' };
-    return { background: '#f1f5f9', borderColor: '#cbd5e1' };
+    if (i === current) return { background: 'var(--viz-active)', borderColor: 'var(--viz-primary)', borderWidth: 2 };
+    if (probes.includes(i)) return { background: 'var(--viz-warn)', borderColor: 'var(--viz-warn-line)' };
+    return { background: 'var(--viz-idle-2)', borderColor: 'var(--viz-grid-2)' };
   };
-  const text = { color: '#0f172a' } as const;
+  const text = { color: 'var(--viz-ink)' } as const;
   return (
     <ol aria-label={label} className="space-y-1">
       {Array.from({ length: n }, (_, i) => {

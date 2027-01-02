@@ -130,7 +130,7 @@ function TreeView2<Id extends string>({ cfg }: { cfg: Config<Id> }) {
               {st.stack.length > 0 && (
                 <div className="text-sm">
                   <h3 className="mb-1 font-medium text-slate-700">{cfg.stackTitle?.(id) ?? 'Path from the top'}</h3>
-                  <ul aria-label={cfg.stackTitle?.(id) ?? 'Path from the top'} className="flex flex-wrap gap-1">{st.stack.map((t, i) => <li key={`${t}-${i}`} className="rounded border border-teal-600 bg-teal-50 px-2 py-0.5 font-mono">{label(t)}</li>)}</ul>
+                  <ul aria-label={cfg.stackTitle?.(id) ?? 'Path from the top'} className="flex flex-wrap gap-1">{st.stack.map((t, i) => <li key={`${t}-${i}`} className="rounded border border-brand-600 bg-brand-50 px-2 py-0.5 font-mono">{label(t)}</li>)}</ul>
                 </div>
               )}
             </div>
@@ -146,7 +146,7 @@ function TreeView2<Id extends string>({ cfg }: { cfg: Config<Id> }) {
               <table className="w-full min-w-max border-collapse text-sm">
                 <caption className="pb-1 text-left text-sm font-medium text-slate-700">{st.table.title}</caption>
                 <thead><tr>{st.table.head.map((h) => <th key={h} scope="col" className="border border-slate-200 bg-slate-100 px-2 py-1 text-left font-medium text-slate-700">{h}</th>)}</tr></thead>
-                <tbody>{st.table.rows.map((row, i) => <tr key={i} aria-current={st.table!.hot.includes(i) ? 'true' : undefined} className={st.table!.hot.includes(i) ? 'bg-teal-50 font-medium' : ''}>{row.map((c, k) => <td key={k} className="border border-slate-200 px-2 py-1 font-mono">{c}</td>)}</tr>)}</tbody>
+                <tbody>{st.table.rows.map((row, i) => <tr key={i} aria-current={st.table!.hot.includes(i) ? 'true' : undefined} className={st.table!.hot.includes(i) ? 'bg-brand-50 font-medium' : ''}>{row.map((c, k) => <td key={k} className="border border-slate-200 px-2 py-1 font-mono">{c}</td>)}</tr>)}</tbody>
               </table>
             </div>
           )}
@@ -190,14 +190,14 @@ function TreeView2<Id extends string>({ cfg }: { cfg: Config<Id> }) {
 
 const legendA = (id: TreeMethodId): ReactNode => id === 'segment' ? (<>
   <Swatch className="border-amber-700 bg-amber-100">used or just built</Swatch>
-  <Swatch className="border-teal-700 bg-teal-100">partly overlaps</Swatch>
+  <Swatch className="border-brand-700 bg-brand-100">partly overlaps</Swatch>
   <Swatch className="border-rose-700 bg-rose-100">outside, skipped</Swatch>
   <Swatch className="border-sky-700 bg-sky-100">just updated</Swatch>
 </>) : id === 'fenwick' ? (<>
-  <Swatch className="border-teal-800 bg-teal-700">cell in use now</Swatch>
-  <Swatch className="border-teal-200 bg-teal-50">already used or done</Swatch>
+  <Swatch className="border-brand-hover bg-brand-700">cell in use now</Swatch>
+  <Swatch className="border-brand-200 bg-brand-50">already used or done</Swatch>
 </>) : (<>
-  <Swatch className="border-teal-700 bg-teal-100">visited</Swatch>
+  <Swatch className="border-brand-700 bg-brand-100">visited</Swatch>
   <Swatch className="border-sky-700 bg-sky-100">new or moved up</Swatch>
   <Swatch className="border-rose-700 bg-rose-100">being deleted</Swatch>
   <Swatch className="border-orange-700 bg-orange-100">out of balance</Swatch>
@@ -207,10 +207,10 @@ const legendB = (id: TreeProblemId): ReactNode => id === 'rbt' ? (<>
   <Swatch className="border-red-700 bg-red-200">red node</Swatch>
   <Swatch className="border-slate-900 bg-slate-800">black node</Swatch>
 </>) : id === 'btree' ? null : id === 'bst-valid' ? (<>
-  <Swatch className="border-teal-700 bg-teal-100">inside its range</Swatch>
+  <Swatch className="border-brand-700 bg-brand-100">inside its range</Swatch>
   <Swatch className="border-rose-700 bg-rose-100">breaks the rule</Swatch>
 </>) : (<>
-  <Swatch className="border-teal-700 bg-teal-100">visited or finished</Swatch>
+  <Swatch className="border-brand-700 bg-brand-100">visited or finished</Swatch>
   <Swatch className="border-amber-700 bg-amber-100">on the stack or found</Swatch>
   <Swatch className="border-sky-700 bg-sky-100">answer or best so far</Swatch>
 </>);

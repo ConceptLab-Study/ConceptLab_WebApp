@@ -40,7 +40,7 @@ export function SynchronizationPage() {
       answer: describeSync(id, trace.result),
       visual: <SyncBoard state={st} />,
       legend: <>
-        <Swatch className="border-teal-800 bg-teal-300">just ran</Swatch>
+        <Swatch className="border-brand-hover bg-brand-300">just ran</Swatch>
         <Swatch className="border-rose-700 bg-rose-100">blocked</Swatch>
         {id !== 'prodcons' && <Swatch className="border-green-700 bg-green-300">eating</Swatch>}
       </>,

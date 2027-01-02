@@ -42,17 +42,17 @@ export function GraphMethodsPage() {
               <table className="w-full min-w-max border-collapse text-sm">
                 <caption className="pb-1 text-left text-sm font-medium text-slate-700">{st.table.title}</caption>
                 <thead><tr>{st.table.head.map((h, k) => <th key={`${h}-${k}`} scope="col" className="border border-slate-200 bg-slate-100 px-2 py-1 text-left font-medium text-slate-700">{h}</th>)}</tr></thead>
-                <tbody>{st.table.rows.map((row, i) => <tr key={i} aria-current={st.table!.hot.includes(i) ? 'true' : undefined} className={st.table!.hot.includes(i) ? 'bg-teal-50 font-medium' : ''}>{row.map((c, k) => <td key={k} className="border border-slate-200 px-2 py-1 font-mono">{c}</td>)}</tr>)}</tbody>
+                <tbody>{st.table.rows.map((row, i) => <tr key={i} aria-current={st.table!.hot.includes(i) ? 'true' : undefined} className={st.table!.hot.includes(i) ? 'bg-brand-50 font-medium' : ''}>{row.map((c, k) => <td key={k} className="border border-slate-200 px-2 py-1 font-mono">{c}</td>)}</tr>)}</tbody>
               </table>
             </div>
           )}
         </div>
       ),
       legend: gr ? (<>
-        <Swatch className="border-teal-700 bg-teal-700">current</Swatch>
-        <Swatch className="border-teal-700 bg-teal-100">finished</Swatch>
-        <Swatch className="border-teal-600 bg-teal-50">waiting</Swatch>
-        <Swatch className="border-teal-700 bg-teal-700">edge in the result</Swatch>
+        <Swatch className="border-brand-700 bg-brand-700">current</Swatch>
+        <Swatch className="border-brand-700 bg-brand-100">finished</Swatch>
+        <Swatch className="border-brand-600 bg-brand-50">waiting</Swatch>
+        <Swatch className="border-brand-700 bg-brand-700">edge in the result</Swatch>
         <Swatch className="border-amber-600 bg-amber-500">edge being looked at</Swatch>
         <Swatch className="border-rose-700 bg-rose-100">edge skipped, back or bridge</Swatch>
       </>) : undefined,

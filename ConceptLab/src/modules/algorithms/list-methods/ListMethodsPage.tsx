@@ -94,10 +94,10 @@ export function ListMethodsPage() {
         </div>
       ),
       legend: (<>
-        <Swatch className="border-teal-700 bg-teal-100">placed or matched</Swatch>
+        <Swatch className="border-brand-700 bg-brand-100">placed or matched</Swatch>
         <Swatch className="border-sky-700 bg-sky-100">new node</Swatch>
         <Swatch className="border-rose-700 bg-rose-100">removed or mismatch</Swatch>
-        <Swatch className="border-teal-700 bg-slate-50">a pointer is here</Swatch>
+        <Swatch className="border-brand-700 bg-slate-50">a pointer is here</Swatch>
       </>),
       counters: (<>
         {st.facts.map((f) => <Stat key={f.label} label={f.label}>{f.value}</Stat>)}

@@ -33,7 +33,7 @@ export function FrameTable({ refs, frameCount, columns, current, slot }: Props) 
               <th
                 key={i}
                 scope="col"
-                className={`min-w-10 px-2 py-1.5 text-center font-mono ${i === current ? 'rounded-t-md bg-teal-700 text-white' : i < columns.length ? 'text-slate-900' : 'text-slate-400'}`}
+                className={`min-w-10 px-2 py-1.5 text-center font-mono ${i === current ? 'rounded-t-md bg-brand-700 text-white' : i < columns.length ? 'text-slate-900' : 'text-slate-400'}`}
               >
                 {page}
               </th>
@@ -49,7 +49,7 @@ export function FrameTable({ refs, frameCount, columns, current, slot }: Props) 
                 if (!col) return <td key={i} className={`${cell} border-dashed border-slate-200 text-slate-300`}>{i === current && slot === f ? '←' : ''}</td>;
                 const v = col.frames[f];
                 const touched = col.slot === f;
-                const tone = touched && col.outcome === 'fault' ? 'bg-rose-100 text-rose-800 border-rose-200' : touched ? 'bg-teal-50 text-slate-900 border-teal-200' : 'bg-slate-50 text-slate-900';
+                const tone = touched && col.outcome === 'fault' ? 'bg-rose-100 text-rose-800 border-rose-200' : touched ? 'bg-brand-50 text-slate-900 border-brand-200' : 'bg-slate-50 text-slate-900';
                 return (
                   <td key={i} className={`${cell} ${tone}`} aria-label={`Frame ${f + 1} at reference ${i + 1}: ${v === null ? 'empty' : v}${touched ? (col.outcome === 'hit' ? ', hit' : ', loaded') : ''}`}>
                     {v === null ? '' : v}
@@ -65,7 +65,7 @@ export function FrameTable({ refs, frameCount, columns, current, slot }: Props) 
             {refs.map((_, i) => {
               const col = columns[i];
               return (
-                <td key={i} className={`pt-1 text-center text-xs font-semibold ${col ? (col.outcome === 'hit' ? 'text-teal-800' : 'text-rose-800') : ''}`}>
+                <td key={i} className={`pt-1 text-center text-xs font-semibold ${col ? (col.outcome === 'hit' ? 'text-brand-text' : 'text-rose-800') : ''}`}>
                   {col ? (col.outcome === 'hit' ? 'Hit' : 'Fault') : ''}
                 </td>
               );

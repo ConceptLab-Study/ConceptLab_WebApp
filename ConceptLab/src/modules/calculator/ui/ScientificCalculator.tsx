@@ -103,8 +103,8 @@ export function ScientificCalculator() {
               type="button"
               aria-pressed={state.angleMode === m}
               onClick={() => setMode(m)}
-              className={`px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
-                state.angleMode === m ? 'bg-teal-700 text-white' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+              className={`px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${
+                state.angleMode === m ? 'bg-brand-700 text-white' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
               }`}
             >
               {m}
@@ -171,7 +171,7 @@ export function ScientificCalculator() {
                 <button
                   type="button"
                   onClick={() => { setExpr(h.expression); setResultText(h.text); setError(null); }}
-                  className="flex w-full items-baseline justify-between gap-3 px-3 py-2 text-left hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-600"
+                  className="flex w-full items-baseline justify-between gap-3 px-3 py-2 text-left hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-600"
                 >
                   <span className="truncate font-mono text-sm text-slate-700">{h.expression}</span>
                   <span className="shrink-0 font-semibold tabular-nums">= {h.text}</span>

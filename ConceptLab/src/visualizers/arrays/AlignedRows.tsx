@@ -34,7 +34,7 @@ export function AlignedRows({ rows }: { rows: readonly AlignedRow[] }) {
                     {item === ' ' ? '␣' : item}
                   </span>
                   {row.indices !== false && <span className="text-xs tabular-nums text-slate-500">{i}</span>}
-                  <span className="h-4 text-xs font-medium text-teal-800">{row.pointers?.[i] ?? ''}</span>
+                  <span className="h-4 text-xs font-medium text-brand-text">{row.pointers?.[i] ?? ''}</span>
                 </li>
               ))}
             </ol>

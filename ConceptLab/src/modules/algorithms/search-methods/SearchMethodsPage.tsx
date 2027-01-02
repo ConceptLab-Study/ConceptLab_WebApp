@@ -100,8 +100,8 @@ export function SearchMethodsPage() {
         </div>
       ),
       legend: (<>
-        <Swatch className="border-teal-800 bg-teal-700">being looked at</Swatch>
-        <Swatch className="border-teal-200 bg-teal-50">found or works</Swatch>
+        <Swatch className="border-brand-hover bg-brand-700">being looked at</Swatch>
+        <Swatch className="border-brand-200 bg-brand-50">found or works</Swatch>
         {id === 'answer' && <Swatch className="border-rose-200 bg-rose-100">needs too many days</Swatch>}
         <Swatch className="border-slate-200 bg-slate-50">ruled out</Swatch>
       </>),

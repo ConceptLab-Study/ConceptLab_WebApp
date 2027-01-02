@@ -21,11 +21,11 @@ const LEFT = 44;
 const TOP = 72; // y of the first row's centre
 
 const FILL: Record<ListViewTone, { fill: string; stroke: string; dash?: string }> = {
-  idle: { fill: '#f8fafc', stroke: '#94a3b8' },
-  new: { fill: '#e0f2fe', stroke: '#0369a1' },
-  found: { fill: '#ccfbf1', stroke: '#0f766e' },
-  done: { fill: '#ccfbf1', stroke: '#0f766e' },
-  removed: { fill: '#ffe4e6', stroke: '#be123c', dash: '4 3' },
+  idle: { fill: 'var(--viz-idle)', stroke: 'var(--viz-idle-line)' },
+  new: { fill: 'var(--viz-info)', stroke: 'var(--viz-info-line)' },
+  found: { fill: 'var(--viz-done)', stroke: 'var(--viz-primary)' },
+  done: { fill: 'var(--viz-done)', stroke: 'var(--viz-primary)' },
+  removed: { fill: 'var(--viz-bad)', stroke: 'var(--viz-bad-line)', dash: '4 3' },
 };
 
 /** A small filled triangle at (x, y) pointing along (dx, dy). */
@@ -127,12 +127,12 @@ export function ListView({ values, next, rows, rowLabels, tone, ptrs, summary }:
           const labels = labelsAt.get(id);
           return (
             <g key={id} data-testid="list-node" data-tone={t} data-pointed={pointed ? 'true' : undefined} data-value={v}>
-              <rect x={x} y={y} width={BW} height={BH} rx="5" fill={st.fill} stroke={pointed && t === 'idle' ? '#0f766e' : st.stroke} strokeWidth={pointed ? 3 : 2} strokeDasharray={st.dash} />
+              <rect x={x} y={y} width={BW} height={BH} rx="5" fill={st.fill} stroke={pointed && t === 'idle' ? 'var(--viz-primary)' : st.stroke} strokeWidth={pointed ? 3 : 2} strokeDasharray={st.dash} />
               <line x1={x + BW - 20} y1={y} x2={x + BW - 20} y2={y + BH} stroke={st.stroke} strokeWidth="1" />
-              <text x={x + (BW - 20) / 2} y={p.y + 5} fontSize="14" fontWeight="600" textAnchor="middle" fill="#0f172a">{v}</text>
+              <text x={x + (BW - 20) / 2} y={p.y + 5} fontSize="14" fontWeight="600" textAnchor="middle" fill="var(--viz-ink)">{v}</text>
               {next[id] === null
-                ? <text x={x + BW - 10} y={p.y + 5} fontSize="13" textAnchor="middle" fill="#475569">∅</text>
-                : <circle cx={x + BW - 10} cy={p.y} r="3.5" fill="#475569" />}
+                ? <text x={x + BW - 10} y={p.y + 5} fontSize="13" textAnchor="middle" fill="var(--viz-muted)">∅</text>
+                : <circle cx={x + BW - 10} cy={p.y} r="3.5" fill="var(--viz-muted)" />}
               {labels && (
                 <text x={p.x} y={y - 8} fontSize="11" fontWeight="600" textAnchor="middle" fill="currentColor">{labels.join(' / ')}</text>
               )}

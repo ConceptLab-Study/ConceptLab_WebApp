@@ -93,7 +93,7 @@ export function GraphsPage() {
                 <h3 className="mb-1 font-medium text-slate-700">{algo.frontierLabel}</h3>
                 {st.frontier.length === 0
                   ? <p className="text-slate-500">empty</p>
-                  : <ul aria-label={algo.frontierLabel} className="flex flex-wrap gap-1">{st.frontier.map((v, i) => <li key={`${v}-${i}`} className="rounded border border-teal-600 bg-teal-50 px-2 py-0.5 font-mono">{nm(v)}</li>)}</ul>}
+                  : <ul aria-label={algo.frontierLabel} className="flex flex-wrap gap-1">{st.frontier.map((v, i) => <li key={`${v}-${i}`} className="rounded border border-brand-600 bg-brand-50 px-2 py-0.5 font-mono">{nm(v)}</li>)}</ul>}
               </div>
             )}
             {id === 'kruskal' && (
@@ -153,7 +153,7 @@ export function GraphsPage() {
                   <tr key={ri} className="border-b border-slate-200">
                     <th scope="row" className="py-1 pr-4 text-left font-mono font-medium">{row.label}</th>
                     {row.values.map((val, v) => (
-                      <td key={v} className={`px-2 py-1 text-center font-mono ${row.chosen === v ? 'bg-teal-100 font-bold text-slate-900' : row.changed[v] ? 'bg-amber-100 font-semibold text-slate-900' : row.finished[v] && id !== 'bellman-ford' ? 'text-slate-600' : 'text-slate-900'}`}>
+                      <td key={v} className={`px-2 py-1 text-center font-mono ${row.chosen === v ? 'bg-brand-100 font-bold text-slate-900' : row.changed[v] ? 'bg-amber-100 font-semibold text-slate-900' : row.finished[v] && id !== 'bellman-ford' ? 'text-slate-600' : 'text-slate-900'}`}>
                         {val === null ? '∞' : val}
                       </td>
                     ))}
@@ -166,10 +166,10 @@ export function GraphsPage() {
         )}
       </>),
       legend: <>
-        <Swatch className="border-teal-600 bg-teal-50">waiting</Swatch>
-        <Swatch className="border-teal-700 bg-teal-700">current</Swatch>
-        <Swatch className="border-teal-700 bg-teal-100">finished</Swatch>
-        <Swatch className="border-teal-700 bg-teal-700">edge in the result</Swatch>
+        <Swatch className="border-brand-600 bg-brand-50">waiting</Swatch>
+        <Swatch className="border-brand-700 bg-brand-700">current</Swatch>
+        <Swatch className="border-brand-700 bg-brand-100">finished</Swatch>
+        <Swatch className="border-brand-700 bg-brand-700">edge in the result</Swatch>
         <Swatch className="border-amber-600 bg-amber-500">edge being looked at</Swatch>
         <Swatch className="border-rose-700 bg-rose-100">edge skipped</Swatch>
       </>,
@@ -196,7 +196,7 @@ export function GraphsPage() {
           <div className="space-y-3">
             {algo.usesStart && <Field label="Start vertex" value={startText} onChange={setStartText} maxLength={3} />}
             <label className="flex items-center gap-2 text-sm text-slate-800">
-              <input type="checkbox" checked={directed} onChange={(e) => setDirected(e.target.checked)} className="size-4 accent-teal-700" />
+              <input type="checkbox" checked={directed} onChange={(e) => setDirected(e.target.checked)} className="size-4 accent-brand-700" />
               Directed graph
             </label>
           </div>

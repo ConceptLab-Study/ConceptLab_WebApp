@@ -1,3 +1,4 @@
+import { PageHeader } from '../../app/components/PageHeader';
 import { useMemo, useState } from 'react';
 import { useExecution } from '../../engine/execution';
 import { PlaybackControls } from '../../components/playback/PlaybackControls';
@@ -7,8 +8,8 @@ import { ArrayStrip } from '../../visualizers/arrays/ArrayStrip';
 import { FAMILIES, familyById } from './families';
 import { laneStepAt, verdict, workSeries, type Frame, type Lane } from './lanes';
 
-const A_COLOR = '#0f766e';
-const B_COLOR = '#4338ca';
+const A_COLOR = 'var(--viz-primary)';
+const B_COLOR = 'var(--viz-violet)';
 
 const box = 'mt-1 w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900';
 
@@ -97,7 +98,7 @@ export function ComparePage() {
     const fin = index >= l.steps.length - 1;
     return (
       <section aria-label={`${tag}: ${l.name}`} className="min-w-0 space-y-3 rounded-md border border-slate-300 p-3" style={{ borderTopColor: color, borderTopWidth: 4 }}>
-        <h2 className="text-lg font-semibold">{tag}: {l.name} {fin && <span className="ml-1 rounded bg-teal-100 px-1.5 py-0.5 text-xs font-medium text-teal-900">finished</span>}</h2>
+        <h2 className="text-lg font-semibold">{tag}: {l.name} {fin && <span className="ml-1 rounded bg-brand-100 px-1.5 py-0.5 text-xs font-medium text-brand-text">finished</span>}</h2>
         <FrameView frame={s.frame} label={`${l.name} picture`} />
         <div className="space-y-2">
           {s.counters.map((c, i) => <Counter key={c.label} label={c.label} value={c.value} max={Math.max(end.counters[i]?.value ?? 1, 1)} color={color} />)}
@@ -109,12 +110,7 @@ export function ComparePage() {
 
   return (
     <main className="mx-auto max-w-5xl space-y-5 p-4">
-      <header>
-        <h1 className="text-2xl font-semibold">Compare two algorithms</h1>
-        <p className="mt-1 max-w-prose text-slate-700">
-          Both run on the same input and step together from one playback bar. Watch how much work each one has done at the same moment.
-        </p>
-      </header>
+      <PageHeader title="Compare two algorithms" eyebrow="Tools" intro={<>Both run on the same input and step together from one playback bar. Watch how much work each one has done at the same moment.</>} />
 
       <section aria-label="Choose" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <label className="block text-sm font-medium text-slate-700">Problem
@@ -156,7 +152,7 @@ export function ComparePage() {
           <span className="text-sm text-slate-600">Try:</span>
           {fam.examples.map((ex) => (
             <button key={ex.label} type="button" onClick={() => setValues({ ...ex.values })}
-              className="rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">{ex.label}</button>
+              className="rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">{ex.label}</button>
           ))}
         </div>
       </section>
@@ -165,7 +161,7 @@ export function ComparePage() {
 
       {a && b && (
         <>
-          <section aria-label="Verdict" className="rounded-md border border-teal-200 bg-teal-50 px-4 py-3">
+          <section aria-label="Verdict" className="rounded-md border border-brand-200 bg-brand-50 px-4 py-3">
             <p className="text-sm text-slate-600">Result when both finish</p>
             <p className="font-semibold">{verdict(a, b)}</p>
             <p className="mt-1 text-sm text-slate-700">A: {a.answer} B: {b.answer} Try other inputs: which method wins can change with the data, and the gap usually grows with the size.</p>

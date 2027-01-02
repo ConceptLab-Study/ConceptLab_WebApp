@@ -31,7 +31,7 @@ export function HeadPath({ path, size, pending, jumpsCounted }: Props) {
         <text x={PAD} y={PAD - 20} fontSize="11" textAnchor="middle" fill="currentColor">0</text>
         <text x={W - PAD} y={PAD - 20} fontSize="11" textAnchor="middle" fill="currentColor">{size - 1}</text>
         {pending.map((p, i) => (
-          <line key={`p${i}`} x1={x(p)} x2={x(p)} y1={PAD - 18} y2={PAD - 10} stroke="#b45309" strokeWidth="2" />
+          <line key={`p${i}`} x1={x(p)} x2={x(p)} y1={PAD - 18} y2={PAD - 10} stroke="var(--viz-amber)" strokeWidth="2" />
         ))}
         {path.slice(1).map((pt, i) => {
           const from = path[i];
@@ -40,7 +40,7 @@ export function HeadPath({ path, size, pending, jumpsCounted }: Props) {
             <line
               key={i}
               x1={x(from.pos)} y1={y(i)} x2={x(pt.pos)} y2={y(i + 1)}
-              stroke={dashed ? (jumpsCounted ? '#be123c' : '#6b7280') : '#0f766e'}
+              stroke={dashed ? (jumpsCounted ? 'var(--viz-bad-line)' : 'var(--viz-muted)') : 'var(--viz-primary)'}
               strokeWidth="2"
               strokeDasharray={dashed ? '5 4' : undefined}
             />
@@ -48,7 +48,7 @@ export function HeadPath({ path, size, pending, jumpsCounted }: Props) {
         })}
         {path.map((pt, i) => (
           <g key={i}>
-            <circle cx={x(pt.pos)} cy={y(i)} r={pt.kind === 'start' ? 5 : 4} fill={pt.kind === 'start' ? '#374151' : pt.kind === 'serve' ? '#0f766e' : '#ffffff'} stroke={pt.kind === 'serve' || pt.kind === 'start' ? 'none' : '#be123c'} strokeWidth="2" />
+            <circle cx={x(pt.pos)} cy={y(i)} r={pt.kind === 'start' ? 5 : 4} fill={pt.kind === 'start' ? 'var(--viz-ink-2)' : pt.kind === 'serve' ? 'var(--viz-primary)' : 'var(--viz-surface)'} stroke={pt.kind === 'serve' || pt.kind === 'start' ? 'none' : 'var(--viz-bad-line)'} strokeWidth="2" />
             <text x={x(pt.pos) + (pt.pos > size / 2 ? -9 : 9)} y={y(i) + 4} fontSize="11" textAnchor={pt.pos > size / 2 ? 'end' : 'start'} fill="currentColor">{pt.pos}</text>
           </g>
         ))}

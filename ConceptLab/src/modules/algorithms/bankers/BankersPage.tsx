@@ -64,7 +64,7 @@ export function BankersPage() {
         </div>
       ),
       legend: <>
-        <Swatch className="border-teal-800 bg-teal-300">process being tried</Swatch>
+        <Swatch className="border-brand-hover bg-brand-300">process being tried</Swatch>
         <Swatch className="border-rose-700 bg-rose-100">resource that is short</Swatch>
         <Swatch className="border-slate-300 bg-slate-200">finished</Swatch>
       </>,

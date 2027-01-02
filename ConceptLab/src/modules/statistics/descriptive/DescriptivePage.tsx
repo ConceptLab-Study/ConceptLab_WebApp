@@ -48,7 +48,7 @@ export function DescriptivePage() {
       answer: describeStats(id, trace.result),
       visual: <StatPlot state={step.state} label={id === 'correlation' ? 'Scatter plot' : id === 'quartiles' ? 'Dot plot and box plot' : 'Dot plot'} />,
       legend: <>
-        <Swatch className="border-teal-800 bg-teal-300">highlighted values</Swatch>
+        <Swatch className="border-brand-hover bg-brand-300">highlighted values</Swatch>
         {id === 'quartiles' && <Swatch className="border-rose-700 bg-rose-100">outlier</Swatch>}
         <Swatch className="border-slate-400 bg-slate-200">dashed lines mark the statistic</Swatch>
       </>,

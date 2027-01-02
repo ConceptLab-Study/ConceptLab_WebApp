@@ -34,7 +34,7 @@ export function StackVisualizer({ items, popped = null, minSlots = 3, label = 'S
               <li
                 key={r}
                 className={`flex h-10 items-center gap-2 rounded border px-2.5 font-mono transition-colors duration-150 motion-reduce:transition-none ${
-                  card.tone === 'bad' ? 'border-rose-200 bg-rose-100 text-rose-800' : isTop ? 'border-teal-800 bg-teal-700 text-white' : 'border-teal-200 bg-teal-50 text-slate-900'
+                  card.tone === 'bad' ? 'border-rose-200 bg-rose-100 text-rose-800' : isTop ? 'border-brand-hover bg-brand-700 text-white' : 'border-brand-200 bg-brand-50 text-slate-900'
                 }`}
               >
                 <span className="min-w-4 text-center text-lg">{card.label}</span>

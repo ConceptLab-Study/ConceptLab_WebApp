@@ -1,11 +1,12 @@
+import { PageHeader } from '../../app/components/PageHeader';
 import { useMemo, useState } from 'react';
 import { CodeViewer } from '../../components/code-viewer/CodeViewer';
 import { fmt } from '../algorithms/custom/interpreter';
 import { makeQuestions, parseAnswer, sameValue, show, type Mode, type Question } from './questions';
 import { SNIPPETS } from './snippets';
 
-const btn = 'rounded-md border border-slate-300 bg-slate-100 px-3 py-1.5 text-sm hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
-const field = 'w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-base focus:outline-none focus-visible:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-600';
+const btn = 'rounded-md border border-slate-300 bg-slate-100 px-3 py-1.5 text-sm hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600';
+const field = 'w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-base focus:outline-none focus-visible:border-brand-600 focus-visible:ring-2 focus-visible:ring-brand-600';
 const COUNT = 8;
 interface Answered { q: Question; given: string; ok: boolean }
 
@@ -48,16 +49,13 @@ export function PracticePage() {
   const frame = step?.frames[step.frames.length - 1];
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5 px-4 py-6">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight">Practice: be the computer</h1>
-        <p className="mt-1 max-w-prose text-slate-700">You see a program stopped part way, with the values of its variables. Work out what happens next, then the page shows what the real program did.</p>
-      </header>
+    <main className="mx-auto max-w-4xl space-y-5 px-4 py-6">
+      <PageHeader title="Practice: be the computer" intro={<>You see a program stopped part way, with the values of its variables. Work out what happens next, then the page shows what the real program did.</>} />
 
       <section aria-label="Settings" className="space-y-2">
         <div role="group" aria-label="Question type" className="flex flex-wrap gap-2">
-          <button type="button" aria-pressed={mode === 'next'} className={`${btn} ${mode === 'next' ? '!border-teal-800 !bg-teal-700 text-white' : ''}`} onClick={() => setMode('next')}>Which line runs next?</button>
-          <button type="button" aria-pressed={mode === 'value'} className={`${btn} ${mode === 'value' ? '!border-teal-800 !bg-teal-700 text-white' : ''}`} onClick={() => setMode('value')}>What value will it have?</button>
+          <button type="button" aria-pressed={mode === 'next'} className={`${btn} ${mode === 'next' ? '!border-brand-hover !bg-brand-700 text-white' : ''}`} onClick={() => setMode('next')}>Which line runs next?</button>
+          <button type="button" aria-pressed={mode === 'value'} className={`${btn} ${mode === 'value' ? '!border-brand-hover !bg-brand-700 text-white' : ''}`} onClick={() => setMode('value')}>What value will it have?</button>
         </div>
         <label className="block text-sm font-medium text-slate-800">Program
           <select aria-label="Program" value={pick} onChange={(e) => setPick(e.target.value)} className={`${field} mt-1 text-sm`}>
@@ -91,7 +89,7 @@ export function PracticePage() {
           )}
           {warn && <p role="alert" className="text-sm text-rose-700">{warn}</p>}
           {!revealed ? (
-            <button type="button" className={`${btn} border-teal-800 bg-teal-700 text-white hover:bg-teal-800`} onClick={answer}>Check</button>
+            <button type="button" className={`${btn} !border-brand-hover !bg-brand-700 text-white hover:!bg-brand-hover`} onClick={answer}>Check</button>
           ) : (
             <div role="status" className={`rounded-md border p-3 text-sm ${revealed.ok ? 'border-emerald-600 bg-emerald-50 text-emerald-950' : 'border-rose-600 bg-rose-50 text-rose-950'}`}>
               <p className="font-semibold">{revealed.ok ? 'Correct.' : 'Not quite.'}</p>
@@ -119,6 +117,6 @@ export function PracticePage() {
         </section>
       )}
       {last === undefined && !q && <p>No questions could be made.</p>}
-    </div>
+    </main>
   );
 }

@@ -36,7 +36,7 @@ export function StatsPage<Id extends string>({ config }: { config: PageConfig<Id
       answer: trace.result.answer,
       visual: <VizPlot state={step.state} />,
       legend: <>
-        <Swatch className="border-teal-800 bg-teal-300">highlighted</Swatch>
+        <Swatch className="border-brand-hover bg-brand-300">highlighted</Swatch>
         <Swatch className="border-rose-700 bg-rose-100">shaded area (probability, rejection region)</Swatch>
       </>,
       counters: <Stat label="Results found">{step.state.results.length}</Stat>,

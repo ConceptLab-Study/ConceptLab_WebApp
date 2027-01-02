@@ -78,7 +78,7 @@ export function CpuSchedulingPage() {
                 {st.procs.map((p, i) => {
                   const c = st.completion[i];
                   return (
-                    <tr key={i} className={`border-b border-slate-200 ${i === st.running ? 'bg-teal-50' : ''}`}>
+                    <tr key={i} className={`border-b border-slate-200 ${i === st.running ? 'bg-brand-50' : ''}`}>
                       <td className="py-1 pr-3 font-sans font-medium"><span className="mr-1.5 inline-block size-2.5 rounded-sm align-middle" style={{ backgroundColor: colorFor(i) }} aria-hidden="true" />{p.name}</td>
                       <td className="pr-3">{p.arrival}</td>
                       <td className="pr-3">{p.burst}</td>

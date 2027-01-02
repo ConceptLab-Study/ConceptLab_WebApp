@@ -84,10 +84,10 @@ export function FibonacciPage() {
         </div>
       ),
       legend: showTree
-        ? <><Swatch className="border-teal-700 bg-teal-300">running now</Swatch><Swatch className="border-amber-600 bg-amber-100">waiting for its calls</Swatch><Swatch className="border-slate-500 bg-slate-200">finished (= answer)</Swatch>{id === 'memo' && <Swatch className="border-green-700 bg-green-200">answered from memo</Swatch>}</>
+        ? <><Swatch className="border-brand-700 bg-brand-300">running now</Swatch><Swatch className="border-amber-600 bg-amber-100">waiting for its calls</Swatch><Swatch className="border-slate-500 bg-slate-200">finished (= answer)</Swatch>{id === 'memo' && <Swatch className="border-green-700 bg-green-200">answered from memo</Swatch>}</>
         : id === 'naive'
-        ? <><Swatch className="border-teal-800 bg-teal-700">being called now</Swatch><Swatch className="border-teal-200 bg-teal-50">called once</Swatch><Swatch className="border-rose-200 bg-rose-100">called again (repeated work)</Swatch></>
-        : <><Swatch className="border-teal-800 bg-teal-700">{id === 'memo' ? 'being handled' : 'being filled'}</Swatch><Swatch className="border-teal-200 bg-teal-50">known</Swatch><Swatch className="border-slate-300 bg-slate-50">not known yet (?)</Swatch></>,
+        ? <><Swatch className="border-brand-hover bg-brand-700">being called now</Swatch><Swatch className="border-brand-200 bg-brand-50">called once</Swatch><Swatch className="border-rose-200 bg-rose-100">called again (repeated work)</Swatch></>
+        : <><Swatch className="border-brand-hover bg-brand-700">{id === 'memo' ? 'being handled' : 'being filled'}</Swatch><Swatch className="border-brand-200 bg-brand-50">known</Swatch><Swatch className="border-slate-300 bg-slate-50">not known yet (?)</Swatch></>,
       counters: (<>
         <Stat label="n">{n}</Stat>
         {id !== 'table' && <Stat label="Calls so far">{st.totalCalls}</Stat>}
@@ -131,7 +131,7 @@ export function FibonacciPage() {
 function ViewSwitch({ mode, onChange }: { mode: 'cells' | 'tree'; onChange: (m: 'cells' | 'tree') => void }) {
   const btn = (m: 'cells' | 'tree', text: string) => (
     <button type="button" aria-pressed={mode === m} onClick={() => onChange(m)}
-      className={`px-3 py-1 text-sm ${mode === m ? 'bg-teal-700 text-white' : 'bg-card text-slate-700 hover:bg-slate-50'}`}>{text}</button>
+      className={`px-3 py-1 text-sm ${mode === m ? 'bg-brand-700 text-white' : 'bg-card text-slate-700 hover:bg-slate-50'}`}>{text}</button>
   );
   return (
     <div role="group" aria-label="Visual view" className="mb-3 inline-flex overflow-hidden rounded-md border border-slate-300">

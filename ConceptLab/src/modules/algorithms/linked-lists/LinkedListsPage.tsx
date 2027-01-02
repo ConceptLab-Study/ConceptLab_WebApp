@@ -92,10 +92,10 @@ export function LinkedListsPage() {
         </div>
       ),
       legend: <>
-        <Swatch className="border-teal-700 bg-teal-100">result or placed</Swatch>
+        <Swatch className="border-brand-700 bg-brand-100">result or placed</Swatch>
         <Swatch className="border-sky-700 bg-sky-100">new node</Swatch>
         <Swatch className="border-rose-700 bg-rose-100">removed</Swatch>
-        <Swatch className="border-teal-700 bg-slate-50">a pointer is here</Swatch>
+        <Swatch className="border-brand-700 bg-slate-50">a pointer is here</Swatch>
       </>,
       counters: <><Stat label="Pointer moves">{st.moves}</Stat><Stat label="Final length">{r.values.length}</Stat></>,
       code: algo.code,

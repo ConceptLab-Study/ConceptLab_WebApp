@@ -22,9 +22,9 @@ const R = 18;
 
 const EDGE_STYLE: Record<GraphEdgeTone, { stroke?: string; width: number; dash?: string; className?: string }> = {
   idle: { width: 2, className: 'stroke-slate-400' },
-  tree: { stroke: '#0f766e', width: 4 },
-  skipped: { stroke: '#be123c', width: 2, dash: '5 4' },
-  candidate: { stroke: '#b45309', width: 3 },
+  tree: { stroke: 'var(--viz-primary)', width: 4 },
+  skipped: { stroke: 'var(--viz-bad-line)', width: 2, dash: '5 4' },
+  candidate: { stroke: 'var(--viz-amber)', width: 3 },
 };
 
 /** Vertices on a circle, edges as lines. It only draws what it is given: the algorithm decides every colour. */
@@ -65,7 +65,7 @@ export function GraphView({ names, edges, directed, showWeights, nodeTone, edgeT
           const my = (y1 + y2) / 2 + py * (side === 0 ? 11 : side * 1.6);
           return (
             <g key={i} data-testid="edge" data-tone={edgeTone[i]}>
-              {currentEdge === i && <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#f59e0b" strokeWidth="9" strokeLinecap="round" opacity="0.55" />}
+              {currentEdge === i && <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--viz-warn-line)" strokeWidth="9" strokeLinecap="round" opacity="0.55" />}
               <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={st.stroke} className={st.className} strokeWidth={st.width} strokeDasharray={st.dash} strokeLinecap="round" />
               {directed && (
                 <polygon
@@ -86,14 +86,14 @@ export function GraphView({ names, edges, directed, showWeights, nodeTone, edgeT
         {names.map((name, i) => {
           const t = nodeTone[i] ?? 'unseen';
           const circle =
-            t === 'current' ? { fill: '#0f766e', stroke: '#0f766e', cls: '' }
-            : t === 'done' ? { fill: '#ccfbf1', stroke: '#0f766e', cls: '' }
-            : t === 'frontier' ? { fill: '#f0fdfa', stroke: '#0d9488', cls: '' }
-            : { fill: '#f8fafc', stroke: '#94a3b8', cls: '' };
+            t === 'current' ? { fill: 'var(--viz-primary)', stroke: 'var(--viz-primary)', cls: '' }
+            : t === 'done' ? { fill: 'var(--viz-done)', stroke: 'var(--viz-primary)', cls: '' }
+            : t === 'frontier' ? { fill: 'var(--viz-front)', stroke: 'var(--viz-primary-2)', cls: '' }
+            : { fill: 'var(--viz-idle)', stroke: 'var(--viz-idle-line)', cls: '' };
           return (
             <g key={i} data-testid="vertex" data-tone={t}>
               <circle cx={pos[i].x} cy={pos[i].y} r={R} fill={circle.fill} stroke={circle.stroke} className={circle.cls} strokeWidth={t === 'unseen' ? 2 : 3} />
-              <text x={pos[i].x} y={pos[i].y + 4.5} fontSize="13" fontWeight="600" textAnchor="middle" fill={t === 'current' ? '#ffffff' : '#0f172a'}>{name}</text>
+              <text x={pos[i].x} y={pos[i].y + 4.5} fontSize="13" fontWeight="600" textAnchor="middle" fill={t === 'current' ? '#ffffff' : 'var(--viz-ink)'}>{name}</text>
               {labels?.[i] !== undefined && labels[i] !== '' && (
                 <text x={pos[i].x} y={pos[i].y + R + 14} fontSize="11" textAnchor="middle" fill="currentColor">{labels[i]}</text>
               )}

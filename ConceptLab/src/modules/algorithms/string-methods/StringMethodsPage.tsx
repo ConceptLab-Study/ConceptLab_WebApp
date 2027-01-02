@@ -53,7 +53,7 @@ function DataTable({ table }: { table: NonNullable<StringState['table']> }) {
         <thead><tr>{table.head.map((h) => <th key={h} scope="col" className="border border-slate-200 bg-slate-100 px-2 py-1 text-left font-medium text-slate-700">{h}</th>)}</tr></thead>
         <tbody>
           {table.rows.map((row, i) => (
-            <tr key={i} aria-current={table.hot === i ? 'true' : undefined} className={table.hot === i ? 'bg-teal-50 font-medium' : ''}>
+            <tr key={i} aria-current={table.hot === i ? 'true' : undefined} className={table.hot === i ? 'bg-brand-50 font-medium' : ''}>
               {row.map((c, k) => <td key={k} className="border border-slate-200 px-2 py-1 font-mono">{c}</td>)}
             </tr>
           ))}
@@ -102,8 +102,8 @@ export function StringMethodsPage() {
         </div>
       ),
       legend: (<>
-        <Swatch className="border-teal-800 bg-teal-700">being compared</Swatch>
-        <Swatch className="border-teal-200 bg-teal-50">matched</Swatch>
+        <Swatch className="border-brand-hover bg-brand-700">being compared</Swatch>
+        <Swatch className="border-brand-200 bg-brand-50">matched</Swatch>
         <Swatch className="border-rose-200 bg-rose-100">mismatch</Swatch>
         <Swatch className="border-slate-200 bg-slate-50">not in play</Swatch>
       </>),

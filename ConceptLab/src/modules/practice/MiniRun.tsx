@@ -3,7 +3,7 @@ import { CodeViewer } from '../../components/code-viewer/CodeViewer';
 import { runProgram, fmt } from '../algorithms/custom/interpreter';
 import { programFor, type Snippet } from './snippets';
 
-const btn = 'rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm hover:bg-slate-200 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
+const btn = 'rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm hover:bg-slate-200 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600';
 
 /** Runs a snippet in the interpreter and lets the learner step through it with the variables beside the code. */
 export function MiniRun({ snippet, call = 0, title = 'Run it' }: { snippet: Snippet; call?: number; title?: string }) {

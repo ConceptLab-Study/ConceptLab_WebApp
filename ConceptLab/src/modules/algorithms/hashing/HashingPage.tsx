@@ -52,7 +52,7 @@ export function HashingPage() {
         </div>
       ),
       legend: <>
-        <Swatch className="border-teal-800 bg-teal-300">{open ? 'slot being looked at' : 'bucket being used'}</Swatch>
+        <Swatch className="border-brand-hover bg-brand-300">{open ? 'slot being looked at' : 'bucket being used'}</Swatch>
         {open && <Swatch className="border-amber-600 bg-amber-200">slots already probed</Swatch>}
         <Swatch className="border-slate-300 bg-slate-100">other</Swatch>
       </>,

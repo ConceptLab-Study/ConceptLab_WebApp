@@ -29,7 +29,7 @@ No login. No backend. No database. Everything runs in your browser.
 
 | Textbook worked solution | On a phone |
 | --- | --- |
-| ![Calculus page](ConceptLab/docs/screenshots/calculus.png) | <img src="docs/screenshots/phone-graphs.png" width="260" alt="Graphs page on a phone"> |
+| ![Calculus page](ConceptLab/docs/screenshots/calculus.png) | <img src="ConceptLab/docs/screenshots/phone-graphs.png" width="260" alt="Graphs page on a phone"> |
 
 ## Topics
 

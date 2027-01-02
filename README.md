@@ -25,11 +25,11 @@ No login. No backend. No database. Everything runs in your browser.
 
 | Step-by-step with C++ code | Compare two algorithms |
 | --- | --- |
-| ![Sorting page](docs/screenshots/sorting.png) | ![Compare page](docs/screenshots/compare.png) |
+| ![Sorting page](ConceptLab/docs/screenshots/sorting.png) | ![Compare page](ConceptLab/docs/screenshots/compare.png) |
 
 | Textbook worked solution | On a phone |
 | --- | --- |
-| ![Calculus page](docs/screenshots/calculus.png) | <img src="docs/screenshots/phone-graphs.png" width="260" alt="Graphs page on a phone"> |
+| ![Calculus page](ConceptLab/docs/screenshots/calculus.png) | <img src="docs/screenshots/phone-graphs.png" width="260" alt="Graphs page on a phone"> |
 
 ## Topics
 
